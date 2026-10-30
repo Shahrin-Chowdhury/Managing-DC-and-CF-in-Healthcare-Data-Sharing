@@ -1,0 +1,6 @@
+round,label,failed,mvcc,phantom,endorsement,timeout,other,other_sample
+1,burst-1,0,0,0,0,0,0,
+2,burst-2,0,0,0,0,0,0,
+3,burst-3,0,0,0,0,0,0,
+4,burst-4,0,0,0,0,0,0,
+5,burst-5,0,0,0,0,0,0,

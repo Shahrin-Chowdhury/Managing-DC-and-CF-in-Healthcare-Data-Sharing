@@ -1,0 +1,9 @@
+attribution check, 2026-10-21 23:06:46, read-only
+stage window 1792620194 to 1792620395, requestID prefix req-cmuac-
+patient_unc_alpha: 1530 decisions, 0 mismatches
+  reason='emergency-governance approved' overrideUsed=True lawfulBasis=vital_interests: 1530
+patient_unc_beta: 1530 decisions, 0 mismatches
+  reason='emergency-governance approved' overrideUsed=True lawfulBasis=vital_interests: 1530
+patient_unc_alpha: workload counted 1530 committed, ledger holds 1530
+patient_unc_beta: workload counted 1530 committed, ledger holds 1530
+RESULT: PASS (0 problems)

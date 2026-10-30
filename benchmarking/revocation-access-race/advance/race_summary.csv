@@ -1,0 +1,12 @@
+round,label,offset_ms,trials,anomaly_revoke_NOT_ON_LEDGER,approved_before_revoke,denied_after_revoke,rejected_MVCC_READ_CONFLICT,caliper_disagrees
+1,warmup,0,4,0,0,0,4,0
+2,race-minus2000ms,-2000,11,0,11,0,0,0
+3,race-minus1000ms,-1000,11,0,11,0,0,0
+4,race-minus500ms,-500,11,0,11,0,0,0
+5,race-minus200ms,-200,11,0,11,0,0,0
+6,race-0ms,0,11,0,0,0,11,0
+7,race-plus200ms,200,11,0,0,0,11,0
+8,race-plus500ms,500,11,0,0,0,11,0
+9,race-plus1000ms,1000,11,0,0,0,11,0
+10,race-plus2000ms,2000,11,0,0,0,11,0
+11,race-plus4000ms,4000,11,1,0,10,0,0

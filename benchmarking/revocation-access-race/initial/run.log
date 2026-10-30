@@ -1,0 +1,405 @@
+2026.10.22-01:50:34.890[32m info [39m [caliper] [cli-launch-manager] 	Set workspace path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking
+2026.10.22-01:50:34.890[32m info [39m [caliper] [cli-launch-manager] 	Set benchmark configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-access-race/initial/config.yaml
+2026.10.22-01:50:34.890[32m info [39m [caliper] [cli-launch-manager] 	Set network configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-access-race/networks/network-config.yaml
+2026.10.22-01:50:34.890[32m info [39m [caliper] [cli-launch-manager] 	Set SUT type: fabric
+2026.10.22-01:50:34.905[32m info [39m [caliper] [benchmark-validator] 	No observer specified, will default to `none`
+2026.10.22-01:50:34.905[32m info [39m [caliper] [caliper-engine] 	Starting benchmark flow
+2026.10.22-01:50:35.189[32m info [39m [caliper] [fabric-connector] 	Initializing gateway connector compatible with installed SDK: 2.2.20
+2026.10.22-01:50:35.218[32m info [39m [caliper] [caliper-engine] 	Skipping start commands due to benchmark flow conditioning
+2026.10.22-01:50:35.218[32m info [39m [caliper] [caliper-engine] 	Skipping initialization phase due to benchmark flow conditioning
+2026.10.22-01:50:35.218[32m info [39m [caliper] [caliper-engine] 	Skipping install smart contract phase due to benchmark flow conditioning
+2026.10.22-01:50:35.219[32m info [39m [caliper] [monitor.js] 	Attempting to create resource monitor of type process
+2026.10.22-01:50:35.220[32m info [39m [caliper] [default-observer] 	Observer interval set to 5000 seconds
+2026.10.22-01:50:35.221[32m info [39m [caliper] [round-orchestrator] 	Preparing worker connections
+2026.10.22-01:50:35.221[32m info [39m [caliper] [worker-orchestrator] 	Launching worker 1 of 1
+2026.10.22-01:50:35.224[32m info [39m [caliper] [worker-orchestrator] 	Messenger not configured, entering configure phase...
+2026.10.22-01:50:35.225[32m info [39m [caliper] [worker-orchestrator] 	No existing workers detected, entering worker launch phase...
+2026.10.22-01:50:35.225[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be connected...
+2026.10.22-01:50:35.387[32m info [39m [caliper] [cli-launch-worker] 	Set workspace path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking
+2026.10.22-01:50:35.388[32m info [39m [caliper] [cli-launch-worker] 	Set benchmark configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-access-race/initial/config.yaml
+2026.10.22-01:50:35.388[32m info [39m [caliper] [cli-launch-worker] 	Set network configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-access-race/networks/network-config.yaml
+2026.10.22-01:50:35.388[32m info [39m [caliper] [cli-launch-worker] 	Set SUT type: fabric
+2026.10.22-01:50:35.413[32m info [39m [caliper] [worker-orchestrator] 	1 workers connected, progressing to worker assignment phase.
+2026.10.22-01:50:35.413[32m info [39m [caliper] [worker-orchestrator] 	Workers currently unassigned, awaiting index assignment...
+2026.10.22-01:50:35.413[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be assigned...
+2026.10.22-01:50:35.421[32m info [39m [caliper] [worker-orchestrator] 	1 workers assigned, progressing to worker initialization phase.
+2026.10.22-01:50:35.421[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be ready...
+2026.10.22-01:50:35.728[32m info [39m [caliper] [worker-orchestrator] 	1 workers ready, progressing to test preparation phase.
+2026.10.22-01:50:35.728[32m info [39m [caliper] [round-orchestrator] 	Started round 1 (race-minus1000ms)
+2026.10.22-01:50:35.807[32m info [39m [caliper] [worker-message-handler] 	Initializing Worker#0...
+2026.10.22-01:50:35.807[32m info [39m [caliper] [fabric-connector] 	Initializing gateway connector compatible with installed SDK: 2.2.20
+2026.10.22-01:50:35.814[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.22-01:50:35.814[33m warn [39m [caliper] [connectors/v2/fabric-gateway] 	Administrative actions are not possible with Fabric SDK version: 2.2.20
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Creating new InMemoryWallets for organizations
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing administrators
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org1 found in caliper configuration file - unable to perform admin options
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org2 found in caliper configuration file - unable to perform admin options
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing administrators
+2026.10.22-01:50:35.815[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org1; unable to enrol users
+2026.10.22-01:50:35.815[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org2; unable to enrol users
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing users
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client patientJack being initialized using provided crypto content
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name patientJack to wallet for organization Org1
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity patientJack created and imported to wallet
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client researcherUni1 being initialized using provided crypto content
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name researcherUni1 to wallet for organization Org2
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity researcherUni1 created and imported to wallet
+2026.10.22-01:50:35.815[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing users
+2026.10.22-01:50:35.815[32m info [39m [caliper] [worker-message-handler] 	Worker#0 initialized
+2026.10.22-01:50:35.816[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#0
+2026.10.22-01:50:35.816[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-01:50:35.816[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientJack
+2026.10.22-01:50:35.816[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientJack to a Network Gateway
+2026.10.22-01:50:35.852[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientJack to a Network Gateway
+2026.10.22-01:50:35.852[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientJack
+2026.10.22-01:50:35.853[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-01:50:35.853[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-01:50:35.853[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:50:35.909[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:50:35.909[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-01:50:35.910[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is starting...
+2026.10.22-01:50:35.912[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is completed
+2026.10.22-01:50:35.912[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#0
+2026.10.22-01:50:35.913[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.10.22-01:50:35.913[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.22-01:50:35.913[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.22-01:50:36.006[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.22-01:50:36.006[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.22-01:50:36.007[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#0
+2026.10.22-01:50:36.007[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-01:50:36.007[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientJack
+2026.10.22-01:50:36.008[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientJack to a Network Gateway
+2026.10.22-01:50:36.066[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientJack to a Network Gateway
+2026.10.22-01:50:36.066[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientJack
+2026.10.22-01:50:36.066[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-01:50:36.066[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-01:50:36.067[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:50:36.126[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:50:36.126[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-01:50:36.128[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.10.22-01:50:40.925[32m info [39m [caliper] [default-observer] 	[race-minus1000ms Round 0 Transaction Info] - Submitted: 3 Succ: 1 Fail:0 Unfinished:2
+2026.10.22-01:50:45.916[32m info [39m [caliper] [default-observer] 	[race-minus1000ms Round 0 Transaction Info] - Submitted: 6 Succ: 4 Fail:0 Unfinished:2
+2026.10.22-01:50:50.918[32m info [39m [caliper] [default-observer] 	[race-minus1000ms Round 0 Transaction Info] - Submitted: 6 Succ: 6 Fail:0 Unfinished:0
+2026.10.22-01:50:55.919[32m info [39m [caliper] [default-observer] 	[race-minus1000ms Round 0 Transaction Info] - Submitted: 6 Succ: 6 Fail:0 Unfinished:0
+2026.10.22-01:51:00.921[32m info [39m [caliper] [default-observer] 	[race-minus1000ms Round 0 Transaction Info] - Submitted: 9 Succ: 9 Fail:0 Unfinished:0
+RACE_ROUND round=0 worker=0 offset=-1000 trials=3 t=consent-race-r0-w0-1792630236130-n1|req-race-r0-w0-1792630236130-n1|d9687610fdc491e66f03eceb00ca7680b1acdea1b2b2d5ae17337e5b95ec4aa6|7f54e860454bf361dd456caacc24f7f2256843436f3bc59a385439480d876d71|1|1|1|true t=consent-race-r0-w0-1792630241129-n2|req-race-r0-w0-1792630241129-n2|245376ae78e0676fbfb0ffde12880ab9e3bd5a973c86e6f9f2aad96ddcbb15c7|2f02988ca9b7331b1ddd9ae84514eb0f8e18cd9d88cbf094147d90c9329d7b34|1|1|1|true t=consent-race-r0-w0-1792630256127-n3|req-race-r0-w0-1792630256127-n3|1975a11d7d1af837de22fd8306bf25ad68fafc1250653679850669a6b76bbe5f|f0e88f0a0232cb93cd1b60bd9606093b2ad698832f76ddcf47351a97f4a0e0de|1|1|1|true
+2026.10.22-01:51:01.349[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientJack
+2026.10.22-01:51:01.352[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user researcherUni1
+2026.10.22-01:51:01.352[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#0
+2026.10.22-01:51:06.354[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.22-01:51:06.355[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.22-01:51:06.360[32m info [39m [caliper] [report-builder] 	
++------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name             | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| race-minus1000ms | 9    | 0    | 0.4             | 2.16            | 1.11            | 1.78            | 0.4              |
++------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.22-01:51:06.361[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.22-01:51:06.361[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 11.00     | 6.68      | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 15.60     | 1.19      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.22-01:51:06.362[32m info [39m [caliper] [round-orchestrator] 	Finished round 1 (race-minus1000ms) in 24.219 seconds
+2026.10.22-01:51:06.362[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.22-01:51:06.463[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.10.22-01:51:11.467[32m info [39m [caliper] [round-orchestrator] 	Started round 2 (race-0ms)
+2026.10.22-01:51:11.469[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#1
+2026.10.22-01:51:11.470[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-01:51:11.470[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientJack
+2026.10.22-01:51:11.471[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientJack to a Network Gateway
+2026.10.22-01:51:11.534[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientJack to a Network Gateway
+2026.10.22-01:51:11.534[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientJack
+2026.10.22-01:51:11.534[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-01:51:11.534[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-01:51:11.534[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:11.597[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:11.598[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-01:51:11.598[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 1 is starting...
+2026.10.22-01:51:11.600[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 1 is completed
+2026.10.22-01:51:11.600[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#1
+2026.10.22-01:51:11.600[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.10.22-01:51:11.601[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.22-01:51:11.601[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.22-01:51:11.671[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.22-01:51:11.671[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.22-01:51:11.671[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#1
+2026.10.22-01:51:11.671[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-01:51:11.671[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientJack
+2026.10.22-01:51:11.671[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientJack to a Network Gateway
+2026.10.22-01:51:11.728[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientJack to a Network Gateway
+2026.10.22-01:51:11.729[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientJack
+2026.10.22-01:51:11.729[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-01:51:11.729[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-01:51:11.729[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:11.785[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:11.785[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-01:51:11.786[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026-10-22T00:51:15.983Z - [33mwarn[39m: [TransactionEventHandler]: strategyFail: commit failure for transaction "af58c7c2a1bbff240e46efb8d821e7a8031d9b47f4b81e7b47812b0def163423": TransactionError: Commit of transaction af58c7c2a1bbff240e46efb8d821e7a8031d9b47f4b81e7b47812b0def163423 failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9) {
+  transactionId: 'af58c7c2a1bbff240e46efb8d821e7a8031d9b47f4b81e7b47812b0def163423',
+  transactionCode: 'MVCC_READ_CONFLICT'
+}
+2026.10.22-01:51:15.984[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform submit transaction [RequestAccess] using arguments [req-race-r1-w0-1792630271786-n1,researcher_uni1,patient_jack,diabetes_research,lab_results,consent-race-r1-w0-1792630271786-n1,,,],  with error: TransactionError: Commit of transaction af58c7c2a1bbff240e46efb8d821e7a8031d9b47f4b81e7b47812b0def163423 failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+2026.10.22-01:51:16.602[32m info [39m [caliper] [default-observer] 	[race-0ms Round 1 Transaction Info] - Submitted: 3 Succ: 1 Fail:0 Unfinished:2
+2026-10-22T00:51:20.999Z - [33mwarn[39m: [TransactionEventHandler]: strategyFail: commit failure for transaction "7416b32a7cb3eb30eb2d53a7e793468f34e1b49b1b7168bec3fe5e9b2c17f504": TransactionError: Commit of transaction 7416b32a7cb3eb30eb2d53a7e793468f34e1b49b1b7168bec3fe5e9b2c17f504 failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9) {
+  transactionId: '7416b32a7cb3eb30eb2d53a7e793468f34e1b49b1b7168bec3fe5e9b2c17f504',
+  transactionCode: 'MVCC_READ_CONFLICT'
+}
+2026.10.22-01:51:20.999[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform submit transaction [RequestAccess] using arguments [req-race-r1-w0-1792630276785-n2,researcher_uni1,patient_jack,diabetes_research,lab_results,consent-race-r1-w0-1792630276785-n2,,,],  with error: TransactionError: Commit of transaction 7416b32a7cb3eb30eb2d53a7e793468f34e1b49b1b7168bec3fe5e9b2c17f504 failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+2026.10.22-01:51:21.603[32m info [39m [caliper] [default-observer] 	[race-0ms Round 1 Transaction Info] - Submitted: 6 Succ: 3 Fail:1 Unfinished:2
+2026.10.22-01:51:26.605[32m info [39m [caliper] [default-observer] 	[race-0ms Round 1 Transaction Info] - Submitted: 6 Succ: 4 Fail:2 Unfinished:0
+2026.10.22-01:51:31.605[32m info [39m [caliper] [default-observer] 	[race-0ms Round 1 Transaction Info] - Submitted: 6 Succ: 4 Fail:2 Unfinished:0
+2026-10-22T00:51:35.953Z - [33mwarn[39m: [TransactionEventHandler]: strategyFail: commit failure for transaction "afa1f509d1a255a55b494fd1665b62d5313445bf851f2152803850e38bbffce4": TransactionError: Commit of transaction afa1f509d1a255a55b494fd1665b62d5313445bf851f2152803850e38bbffce4 failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9) {
+  transactionId: 'afa1f509d1a255a55b494fd1665b62d5313445bf851f2152803850e38bbffce4',
+  transactionCode: 'MVCC_READ_CONFLICT'
+}
+2026.10.22-01:51:35.954[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform submit transaction [RequestAccess] using arguments [req-race-r1-w0-1792630291786-n3,researcher_uni1,patient_jack,diabetes_research,lab_results,consent-race-r1-w0-1792630291786-n3,,,],  with error: TransactionError: Commit of transaction afa1f509d1a255a55b494fd1665b62d5313445bf851f2152803850e38bbffce4 failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+2026.10.22-01:51:36.605[32m info [39m [caliper] [default-observer] 	[race-0ms Round 1 Transaction Info] - Submitted: 9 Succ: 6 Fail:3 Unfinished:0
+RACE_ROUND round=1 worker=0 offset=0 trials=3 t=consent-race-r1-w0-1792630271786-n1|req-race-r1-w0-1792630271786-n1|e1755be4aca84ed1523cbddd80a2beee01f8fba2b0d6e926cb2c437d533cc42f|af58c7c2a1bbff240e46efb8d821e7a8031d9b47f4b81e7b47812b0def163423|1|1|0|- t=consent-race-r1-w0-1792630276785-n2|req-race-r1-w0-1792630276785-n2|a8efd7808fd5c21c2c5072a67e97e57fc1e3310d3e517afe54c8e93c9147538f|7416b32a7cb3eb30eb2d53a7e793468f34e1b49b1b7168bec3fe5e9b2c17f504|1|1|0|- t=consent-race-r1-w0-1792630291786-n3|req-race-r1-w0-1792630291786-n3|2f2377ec3eaa00c0d0f07bbfcf4d80483b4f34b3a49a9cdcfea873a80b77c3da|afa1f509d1a255a55b494fd1665b62d5313445bf851f2152803850e38bbffce4|1|1|0|-
+2026.10.22-01:51:37.009[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientJack
+2026.10.22-01:51:37.011[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user researcherUni1
+2026.10.22-01:51:37.013[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#1
+2026.10.22-01:51:42.017[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.22-01:51:42.018[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.22-01:51:42.021[32m info [39m [caliper] [report-builder] 	
++----------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name     | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|----------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| race-0ms | 6    | 3    | 0.4             | 2.12            | 2.08            | 2.10            | 0.4              |
++----------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.22-01:51:42.023[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.22-01:51:42.023[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 9.90      | 6.61      | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 12.15     | 1.57      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.22-01:51:42.024[32m info [39m [caliper] [round-orchestrator] 	Finished round 2 (race-0ms) in 24.221 seconds
+2026.10.22-01:51:42.024[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.22-01:51:42.126[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.10.22-01:51:47.132[32m info [39m [caliper] [round-orchestrator] 	Started round 3 (race-plus1000ms)
+2026.10.22-01:51:47.135[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#2
+2026.10.22-01:51:47.137[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-01:51:47.137[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientJack
+2026.10.22-01:51:47.138[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientJack to a Network Gateway
+2026.10.22-01:51:47.219[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientJack to a Network Gateway
+2026.10.22-01:51:47.219[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientJack
+2026.10.22-01:51:47.219[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-01:51:47.219[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-01:51:47.219[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:47.287[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:47.287[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-01:51:47.288[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 2 is starting...
+2026.10.22-01:51:47.289[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 2 is completed
+2026.10.22-01:51:47.290[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#2
+2026.10.22-01:51:47.290[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.10.22-01:51:47.290[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.22-01:51:47.291[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.22-01:51:47.352[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.22-01:51:47.352[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.22-01:51:47.353[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#2
+2026.10.22-01:51:47.353[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-01:51:47.353[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientJack
+2026.10.22-01:51:47.353[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientJack to a Network Gateway
+2026.10.22-01:51:47.417[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientJack to a Network Gateway
+2026.10.22-01:51:47.417[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientJack
+2026.10.22-01:51:47.417[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-01:51:47.417[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-01:51:47.417[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:47.475[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-01:51:47.476[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-01:51:47.476[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026-10-22T00:51:51.666Z - [33mwarn[39m: [TransactionEventHandler]: strategyFail: commit failure for transaction "e83675fcbbf86153dd096e58693e549cdce752d1df619bff6c8c2d2377b4ea0c": TransactionError: Commit of transaction e83675fcbbf86153dd096e58693e549cdce752d1df619bff6c8c2d2377b4ea0c failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9) {
+  transactionId: 'e83675fcbbf86153dd096e58693e549cdce752d1df619bff6c8c2d2377b4ea0c',
+  transactionCode: 'MVCC_READ_CONFLICT'
+}
+2026.10.22-01:51:51.667[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform submit transaction [RequestAccess] using arguments [req-race-r2-w0-1792630307478-n1,researcher_uni1,patient_jack,diabetes_research,lab_results,consent-race-r2-w0-1792630307478-n1,,,],  with error: TransactionError: Commit of transaction e83675fcbbf86153dd096e58693e549cdce752d1df619bff6c8c2d2377b4ea0c failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+2026.10.22-01:51:52.292[32m info [39m [caliper] [default-observer] 	[race-plus1000ms Round 2 Transaction Info] - Submitted: 3 Succ: 1 Fail:0 Unfinished:2
+2026-10-22T00:51:56.680Z - [33mwarn[39m: [TransactionEventHandler]: strategyFail: commit failure for transaction "4aa0b24d98e708f69d81c0f202fa43fef8d684cccd9b1e3042d25162a46f7ecc": TransactionError: Commit of transaction 4aa0b24d98e708f69d81c0f202fa43fef8d684cccd9b1e3042d25162a46f7ecc failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9) {
+  transactionId: '4aa0b24d98e708f69d81c0f202fa43fef8d684cccd9b1e3042d25162a46f7ecc',
+  transactionCode: 'MVCC_READ_CONFLICT'
+}
+2026.10.22-01:51:56.681[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform submit transaction [RequestAccess] using arguments [req-race-r2-w0-1792630312477-n2,researcher_uni1,patient_jack,diabetes_research,lab_results,consent-race-r2-w0-1792630312477-n2,,,],  with error: TransactionError: Commit of transaction 4aa0b24d98e708f69d81c0f202fa43fef8d684cccd9b1e3042d25162a46f7ecc failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+2026.10.22-01:51:57.293[32m info [39m [caliper] [default-observer] 	[race-plus1000ms Round 2 Transaction Info] - Submitted: 6 Succ: 3 Fail:1 Unfinished:2
+2026.10.22-01:52:02.294[32m info [39m [caliper] [default-observer] 	[race-plus1000ms Round 2 Transaction Info] - Submitted: 6 Succ: 4 Fail:2 Unfinished:0
+2026.10.22-01:52:07.296[32m info [39m [caliper] [default-observer] 	[race-plus1000ms Round 2 Transaction Info] - Submitted: 6 Succ: 4 Fail:2 Unfinished:0
+2026-10-22T00:52:11.690Z - [33mwarn[39m: [TransactionEventHandler]: strategyFail: commit failure for transaction "fff17d32243b1d7bc8ac3dbc02a27d297baa9c9be3df337be476af944429aa6e": TransactionError: Commit of transaction fff17d32243b1d7bc8ac3dbc02a27d297baa9c9be3df337be476af944429aa6e failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9) {
+  transactionId: 'fff17d32243b1d7bc8ac3dbc02a27d297baa9c9be3df337be476af944429aa6e',
+  transactionCode: 'MVCC_READ_CONFLICT'
+}
+2026.10.22-01:52:11.690[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform submit transaction [RequestAccess] using arguments [req-race-r2-w0-1792630327476-n3,researcher_uni1,patient_jack,diabetes_research,lab_results,consent-race-r2-w0-1792630327476-n3,,,],  with error: TransactionError: Commit of transaction fff17d32243b1d7bc8ac3dbc02a27d297baa9c9be3df337be476af944429aa6e failed on peer peer0.org2.example.com with status MVCC_READ_CONFLICT
+    at TransactionEventHandler.eventCallback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/transactioneventhandler.js:111:31)
+    at CommitListenerSession.notifyListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:101:18)
+    at EventListener.callback (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/event/commitlistenersession.js:92:18)
+    at EventListener.onEvent (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventListener.js:124:10)
+    at EventService._callTransactionListener (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1051:16)
+    at EventService._processTxEvents (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:1006:12)
+    at ClientDuplexStreamImpl.<anonymous> (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-common/lib/EventService.js:481:12)
+    at ClientDuplexStreamImpl.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+2026.10.22-01:52:12.296[32m info [39m [caliper] [default-observer] 	[race-plus1000ms Round 2 Transaction Info] - Submitted: 9 Succ: 6 Fail:3 Unfinished:0
+RACE_ROUND round=2 worker=0 offset=1000 trials=3 t=consent-race-r2-w0-1792630307478-n1|req-race-r2-w0-1792630307478-n1|4bbcf988050144b7449fa5b1fedb9ca3275df1016b6b6e02c251b1f93c5362c9|e83675fcbbf86153dd096e58693e549cdce752d1df619bff6c8c2d2377b4ea0c|1|1|0|- t=consent-race-r2-w0-1792630312477-n2|req-race-r2-w0-1792630312477-n2|cbdcee83192e4a308e85e35ceb3035090866e2a820f51c36a384e06ad67da711|4aa0b24d98e708f69d81c0f202fa43fef8d684cccd9b1e3042d25162a46f7ecc|1|1|0|- t=consent-race-r2-w0-1792630327476-n3|req-race-r2-w0-1792630327476-n3|ed5f42b11ae785daaf24a9e7a9d938ecdc7fccdc601f9a8db25a05e590c5f7bc|fff17d32243b1d7bc8ac3dbc02a27d297baa9c9be3df337be476af944429aa6e|1|1|0|-
+2026.10.22-01:52:12.695[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientJack
+2026.10.22-01:52:12.697[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user researcherUni1
+2026.10.22-01:52:12.698[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#2
+2026.10.22-01:52:17.706[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.22-01:52:17.707[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.22-01:52:17.709[32m info [39m [caliper] [report-builder] 	
++-----------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name            | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|-----------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| race-plus1000ms | 6    | 3    | 0.4             | 2.11            | 2.09            | 2.10            | 0.4              |
++-----------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.22-01:52:17.710[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.22-01:52:17.710[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 9.09      | 6.36      | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 13.76     | 1.02      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.22-01:52:17.711[32m info [39m [caliper] [round-orchestrator] 	Finished round 3 (race-plus1000ms) in 24.218 seconds
+2026.10.22-01:52:17.711[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.22-01:52:17.812[32m info [39m [caliper] [report-builder] 	### All test results ###
+2026.10.22-01:52:17.815[32m info [39m [caliper] [report-builder] 	
++------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name             | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| race-minus1000ms | 9    | 0    | 0.4             | 2.16            | 1.11            | 1.78            | 0.4              |
+|------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| race-0ms         | 6    | 3    | 0.4             | 2.12            | 2.08            | 2.10            | 0.4              |
+|------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| race-plus1000ms  | 6    | 3    | 0.4             | 2.11            | 2.09            | 2.10            | 0.4              |
++------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.22-01:52:17.823[32m info [39m [caliper] [report-builder] 	Generated report with path /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-access-race/initial/report.html
+2026.10.22-01:52:17.823[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.22-01:52:17.823[32m info [39m [caliper] [worker-orchestrator] 	Sending exit message to connected workers
+2026.10.22-01:52:17.824[32m info [39m [caliper] [round-orchestrator] 	Benchmark finished in 102.096 seconds. Total rounds: 3. Successful rounds: 3. Failed rounds: 0.
+2026.10.22-01:52:17.824[32m info [39m [caliper] [caliper-engine] 	Skipping end command due to benchmark flow conditioning
+2026.10.22-01:52:17.824[32m info [39m [caliper] [cli-launch-manager] 	Benchmark successfully finished
+2026.10.22-01:52:17.825[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is exiting

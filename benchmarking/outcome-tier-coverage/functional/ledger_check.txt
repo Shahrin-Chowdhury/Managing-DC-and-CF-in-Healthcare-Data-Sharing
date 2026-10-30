@@ -1,0 +1,18 @@
+row 2.8 ledger check, read-only
+case 1   ALLOW              PASS
+case 2   BLOCKED_COOLDOWN   PASS
+case 3   ALLOW_WITH_NOTICE  PASS
+case 5   BLACKLISTED        PASS
+case 6a  ALLOW              PASS
+case 6b  ALLOW              PASS
+case 7   MANDATORY_BYPASS   PASS
+case 8   MANDATORY_BYPASS   PASS
+case 4   ALLOW              PASS
+case 9   MANDATORY_BYPASS   PASS
+case 10  MANDATORY_BYPASS   PASS
+case 11  BLOCKED_COOLDOWN   PASS
+case 12  MANDATORY_BYPASS   PASS
+case 13  BLOCKED_COOLDOWN   PASS
+case 14  MANDATORY_BYPASS   PASS
+case 15  ERROR              PASS
+RESULT: PASS (0 case(s) with problems)

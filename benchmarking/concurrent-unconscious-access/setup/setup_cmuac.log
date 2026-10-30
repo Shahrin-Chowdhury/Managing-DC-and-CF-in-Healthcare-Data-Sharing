@@ -1,0 +1,64 @@
+setup started 2026-10-21 22:57:54 IST; decisions expire 2026-10-24 21:57:54 IST
+== RegisterPatientByAdmin patient_unc_alpha
+[34m2026-10-21 22:57:56.970 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [61f6bd410654d0b37bd785d621e4b4ef225ef6a16dbfea5733185ffde182d50b] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:57:56.974 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [61f6bd410654d0b37bd785d621e4b4ef225ef6a16dbfea5733185ffde182d50b] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:57:56.974 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"EXT-BENCH-CMUAC-ALPHA-V13" 
+== RegisterEmergencyGovernance patient_unc_alpha (dr_jones)
+[34m2026-10-21 22:57:59.156 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [946d996b2c13f8c09d408a67dbc84fcee425fcdbf555af8137d13ec8a344b38b] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:57:59.156 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [946d996b2c13f8c09d408a67dbc84fcee425fcdbf555af8137d13ec8a344b38b] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:57:59.156 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== UpdateHealthState patient_unc_alpha EMERGENCY_UNCONSCIOUS (dr_jones)
+[34m2026-10-21 22:58:01.331 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [f085bb3c010963f2eb69b97ffbc9302a7d253e42e22fa467ecc0ef80f7a868e6] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:01.335 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [f085bb3c010963f2eb69b97ffbc9302a7d253e42e22fa467ecc0ef80f7a868e6] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:01.336 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== CreateClinicalEndorsement endorsement_cmuac1_alpha (dr_jones names dr_reyes)
+[34m2026-10-21 22:58:03.541 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [61e6b563c5211ff4b2a91863a6c38cff8522c289cb60b92a2b3dd2e2f9dd0fb0] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:03.545 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [61e6b563c5211ff4b2a91863a6c38cff8522c289cb60b92a2b3dd2e2f9dd0fb0] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:03.545 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== CreateEmergencyDecision req_cmuac1_alpha
+[34m2026-10-21 22:58:05.726 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [02eb3d7edebcca28ed87dac59ab4a05afde8c47e88b57577ba684eb5a83f807e] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:05.729 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [02eb3d7edebcca28ed87dac59ab4a05afde8c47e88b57577ba684eb5a83f807e] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:05.729 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== DecideEmergency req_cmuac1_alpha APPROVED (dr_jones)
+[34m2026-10-21 22:58:07.904 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [5b7d4e7d5ed1486a59959d2f528098d0d708d5bf0395e1750e2ec861f3592bab] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:07.907 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [5b7d4e7d5ed1486a59959d2f528098d0d708d5bf0395e1750e2ec861f3592bab] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:07.908 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== RegisterPatientByAdmin patient_unc_beta
+[34m2026-10-21 22:58:10.100 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [73feaadb7364e31ba5f79cea8990afe0908d5ad13e7bca36a570621a5b080a93] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:10.104 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [73feaadb7364e31ba5f79cea8990afe0908d5ad13e7bca36a570621a5b080a93] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:10.104 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"EXT-BENCH-CMUAC-BETA-V13" 
+== RegisterEmergencyGovernance patient_unc_beta (dr_patel)
+[34m2026-10-21 22:58:12.289 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [11b8fe5b74a2a4755305902c96950616fb549961e73bb69f9bcb356feda197df] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:12.292 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [11b8fe5b74a2a4755305902c96950616fb549961e73bb69f9bcb356feda197df] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:12.292 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== UpdateHealthState patient_unc_beta EMERGENCY_UNCONSCIOUS (dr_patel)
+[34m2026-10-21 22:58:14.468 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [5e5e13859c53cf3e8157728b2abfa1e58f49708daf0deca1ac147a3b17290680] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:14.468 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [5e5e13859c53cf3e8157728b2abfa1e58f49708daf0deca1ac147a3b17290680] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:14.469 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== CreateClinicalEndorsement endorsement_cmuac1_beta (dr_patel names dr_smith)
+[34m2026-10-21 22:58:16.669 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [2792cf1173aa9900b1f20e26b24ab99fe68e96509af6eb1f98cd2b4e0d908e6d] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:16.673 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [2792cf1173aa9900b1f20e26b24ab99fe68e96509af6eb1f98cd2b4e0d908e6d] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:16.673 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== CreateEmergencyDecision req_cmuac1_beta
+[34m2026-10-21 22:58:18.850 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [20dc1c921c1fcaeefb085bd563b384ad9eab1bf3cf45dee143ef546743865d1f] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:18.854 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [20dc1c921c1fcaeefb085bd563b384ad9eab1bf3cf45dee143ef546743865d1f] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:18.854 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== DecideEmergency req_cmuac1_beta APPROVED (dr_patel)
+[34m2026-10-21 22:58:21.039 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [06e432322df0985ee5f7378d854ab3f35ff736e0609ba946e6a4549921f37ed0] committed with status (VALID) at localhost:17051
+[34m2026-10-21 22:58:21.039 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [06e432322df0985ee5f7378d854ab3f35ff736e0609ba946e6a4549921f37ed0] committed with status (VALID) at localhost:19051
+[34m2026-10-21 22:58:21.039 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== read-only checks
+GetHealthState patient_unc_alpha: EMERGENCY_UNCONSCIOUS
+ValidatePatientForAccess patient_unc_alpha: true
+IsParticipantActive dr_reyes: true
+ValidateEndorsementWithCategory endorsement_cmuac1_alpha: true
+IsEmergencyApprovedForPatient req_cmuac1_alpha: true
+simulated RequestAccess patient_unc_alpha as dr_reyes: true
+GetHealthState patient_unc_beta: EMERGENCY_UNCONSCIOUS
+ValidatePatientForAccess patient_unc_beta: true
+IsParticipantActive dr_smith: true
+ValidateEndorsementWithCategory endorsement_cmuac1_beta: true
+IsEmergencyApprovedForPatient req_cmuac1_beta: true
+simulated RequestAccess patient_unc_beta as dr_smith: true
+channel height: "height":51480
+setup complete

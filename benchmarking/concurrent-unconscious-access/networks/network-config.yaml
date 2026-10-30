@@ -1,0 +1,119 @@
+# CMUAC-1 network config (concurrent-unconscious-access), built 21 October
+# 2026 from ../concurrent-critical-access/networks/network-config.yaml.
+# Changes: the two invoking identities below and its own credential-store
+# paths (/tmp/hfc-*-concurrent-unconscious-access).
+#
+# Paths are relative to the Caliper workspace, Last_benchmarking/.
+#   drReyes -> dr_reyes@org1  worker 0, patient_unc_alpha
+#   drSmith -> dr_smith@org1  worker 1, patient_unc_beta
+# Keystore files were matched to each cert.pem by public key on 21 October
+# 2026. Keystore names change on re-enrolment, so re-check them after any
+# network re-bootstrap.
+name: HealthChain-CMUAC-1
+version: "1.0"
+mutual-tls: false
+
+caliper:
+  blockchain: fabric
+
+info:
+  Version: 2.3.2
+  Size: 2 Orgs (both invokers are Org1, endorsement by both orgs)
+  Orderer: Raft (multi-org, 3 nodes)
+  Distribution: Single Host
+  StateDB: CouchDB
+
+clients:
+  drReyes:
+    client:
+      organization: Org1
+      credentialStore:
+        path: /tmp/hfc-kvs-concurrent-unconscious-access
+        cryptoStore:
+          path: /tmp/hfc-cvs-concurrent-unconscious-access
+      clientPrivateKey:
+        path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/dr_reyes@org1.example.com/msp/keystore/da1bac58c7e3522bea0e51d7a36010ce2d1ab95b26f0582fd748f13fab09953e_sk
+      clientSignedCert:
+        path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/dr_reyes@org1.example.com/msp/signcerts/cert.pem
+
+  drSmith:
+    client:
+      organization: Org1
+      credentialStore:
+        path: /tmp/hfc-kvs-concurrent-unconscious-access
+        cryptoStore:
+          path: /tmp/hfc-cvs-concurrent-unconscious-access
+      clientPrivateKey:
+        path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/dr_smith@org1.example.com/msp/keystore/1ee511af9c097c38f2423eaa213412d3b92e021c44e0b334d15cdb817e830e02_sk
+      clientSignedCert:
+        path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/dr_smith@org1.example.com/msp/signcerts/cert.pem
+
+channels:
+  mychannel:
+    created: true
+    orderers:
+      - orderer.example.com
+    peers:
+      peer0.org1.example.com:
+        eventSource: true
+      peer0.org2.example.com:
+        eventSource: true
+    contracts:
+      - id: data_access
+        version: "1"
+        language: golang
+
+organizations:
+  Org1:
+    mspid: Org1MSP
+    peers:
+      - peer0.org1.example.com
+    adminPrivateKey:
+      path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/keystore/2bc9438bea18e235dd124a30a850ddcc65c5dbe5a7e84d6e68e48194994d960f_sk
+    signedCert:
+      path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/cert.pem
+  Org2:
+    mspid: Org2MSP
+    peers:
+      - peer0.org2.example.com
+    adminPrivateKey:
+      path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/keystore/f34288e350c847a1924e46263e58b19af0d02bdf1d06e6d45fa218abc2d11316_sk
+    signedCert:
+      path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/signcerts/cert.pem
+
+# request-timeout (milliseconds) added 19 October 2026. The legacy v2 gateway
+# connector hands this whole file to fabric-network as the connection profile
+# (connector-versions/v2/fabric-gateway.js:369, gateway.connect(getNetworkObject())),
+# and fabric-network copies each endpoint's grpcOptions and maps request-timeout
+# to requestTimeout (impl/ccp/networkconfig.js:162). So this is the per-endpoint
+# default deadline for any gRPC call that does not carry its own. Calls that do
+# carry one are unaffected: endorsement uses endorseTimeout, 30 s by SDK default
+# (gateway.js:231), and the orderer broadcast and the commit event wait both use
+# commitTimeout, 45 s from all_benchmarking/caliper.yaml.
+orderers:
+  orderer.example.com:
+    url: grpcs://localhost:17050
+    grpcOptions:
+      ssl-target-name-override: orderer.example.com
+      request-timeout: 30000
+    tlsCACerts:
+      path: ../orderer/crypto-config-ca/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem
+
+peers:
+  peer0.org1.example.com:
+    url: grpcs://localhost:17051
+    grpcOptions:
+      ssl-target-name-override: peer0.org1.example.com
+      grpc.keepalive_time_ms: 600000
+      request-timeout: 30000
+    tlsCACerts:
+      path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt
+
+  peer0.org2.example.com:
+    url: grpcs://localhost:19051
+    grpcOptions:
+      ssl-target-name-override: peer0.org2.example.com
+      grpc.keepalive_time_ms: 600000
+      request-timeout: 30000
+    tlsCACerts:
+      path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt

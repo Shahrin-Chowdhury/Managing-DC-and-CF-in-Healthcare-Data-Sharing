@@ -1,0 +1,49 @@
+# Standard resource-monitor block for every config in Last_benchmarking/.
+#
+# Appended verbatim, as a top-level key beside `test:`, to every
+# config.yaml here. Caliper 0.4.2 has no include mechanism, so each config
+# carries its own copy; this file is the master.
+#
+# Two kinds of resource data are collected for every run:
+#   process  the Caliper client, which runs on the host (nvm node 18.19.1).
+#            Collected by Caliper's own process monitor, below. Shows whether
+#            a throughput ceiling is the network or the load generator.
+#   network  peers, orderers, CouchDB and the chaincode containers. NOT
+#            collected by Caliper. run_stage.sh samples `docker stats` for
+#            the containers listed in sut_containers.txt and writes
+#            docker_stats.csv and resource_per_round.csv into the stage folder.
+#
+# Why the network data is not collected by Caliper. Caliper's docker monitor
+# was tried first and fails on this install: every read logs
+# "TypeError: Cannot read properties of undefined (reading 'cpu_usage')"
+# (first seen 2026-10-20 21:03, ssi-did-overhead initial). Caliper 0.4.2's
+# monitor-docker.js expects raw Docker fields (cpu_stats, precpu_stats), but
+# the systeminformation 3.54.0 bundled with this install returns already
+# computed fields (cpu_percent, mem_usage, netIO, blockIO). Fixing that would
+# mean changing Caliper code, so the docker monitor was removed instead.
+#
+# Facts the process monitor relies on, read from caliper-core 0.4.2 itself
+#   - interval is in SECONDS (monitor-interface.js: interval*1000). The
+#     default is 10 s (default.yaml monitor.interval: 10000), which gives
+#     about three samples in a 30 s round.
+#   - it matches with ps-node, which tests the argument list joined by
+#     commas, so the patterns are `launch,manager` and `launch,worker`
+#     (workers are forked as `<caliper cli> launch worker`,
+#     worker-orchestrator.js:546). Confirmed working: "Starting process
+#     monitor with update interval 1000 ms", ssi-did-overhead initial,
+#     2026-10-20 21:03.
+#   - workers use multiOutput avg, so one saturated worker reads near 100%
+#     (node is single threaded) whatever the worker count. The manager is
+#     one process, so sum and avg are the same for it.
+
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]

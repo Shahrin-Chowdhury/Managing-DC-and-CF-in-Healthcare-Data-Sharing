@@ -1,0 +1,295 @@
+2026.10.22-02:21:53.321[32m info [39m [caliper] [cli-launch-manager] 	Set workspace path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking
+2026.10.22-02:21:53.322[32m info [39m [caliper] [cli-launch-manager] 	Set benchmark configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/initial/config.yaml
+2026.10.22-02:21:53.322[32m info [39m [caliper] [cli-launch-manager] 	Set network configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/networks/network-config.yaml
+2026.10.22-02:21:53.322[32m info [39m [caliper] [cli-launch-manager] 	Set SUT type: fabric
+2026.10.22-02:21:53.336[32m info [39m [caliper] [benchmark-validator] 	No observer specified, will default to `none`
+2026.10.22-02:21:53.336[32m info [39m [caliper] [caliper-engine] 	Starting benchmark flow
+2026.10.22-02:21:53.623[32m info [39m [caliper] [fabric-connector] 	Initializing gateway connector compatible with installed SDK: 2.2.20
+2026.10.22-02:21:53.656[32m info [39m [caliper] [caliper-engine] 	Skipping start commands due to benchmark flow conditioning
+2026.10.22-02:21:53.656[32m info [39m [caliper] [caliper-engine] 	Skipping initialization phase due to benchmark flow conditioning
+2026.10.22-02:21:53.656[32m info [39m [caliper] [caliper-engine] 	Skipping install smart contract phase due to benchmark flow conditioning
+2026.10.22-02:21:53.657[32m info [39m [caliper] [monitor.js] 	Attempting to create resource monitor of type process
+2026.10.22-02:21:53.658[32m info [39m [caliper] [default-observer] 	Observer interval set to 5000 seconds
+2026.10.22-02:21:53.658[32m info [39m [caliper] [round-orchestrator] 	Preparing worker connections
+2026.10.22-02:21:53.658[32m info [39m [caliper] [worker-orchestrator] 	Launching worker 1 of 1
+2026.10.22-02:21:53.662[32m info [39m [caliper] [worker-orchestrator] 	Messenger not configured, entering configure phase...
+2026.10.22-02:21:53.662[32m info [39m [caliper] [worker-orchestrator] 	No existing workers detected, entering worker launch phase...
+2026.10.22-02:21:53.662[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be connected...
+2026.10.22-02:21:53.830[32m info [39m [caliper] [cli-launch-worker] 	Set workspace path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking
+2026.10.22-02:21:53.831[32m info [39m [caliper] [cli-launch-worker] 	Set benchmark configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/initial/config.yaml
+2026.10.22-02:21:53.831[32m info [39m [caliper] [cli-launch-worker] 	Set network configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/networks/network-config.yaml
+2026.10.22-02:21:53.831[32m info [39m [caliper] [cli-launch-worker] 	Set SUT type: fabric
+2026.10.22-02:21:53.855[32m info [39m [caliper] [worker-orchestrator] 	1 workers connected, progressing to worker assignment phase.
+2026.10.22-02:21:53.855[32m info [39m [caliper] [worker-orchestrator] 	Workers currently unassigned, awaiting index assignment...
+2026.10.22-02:21:53.855[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be assigned...
+2026.10.22-02:21:53.863[32m info [39m [caliper] [worker-orchestrator] 	1 workers assigned, progressing to worker initialization phase.
+2026.10.22-02:21:53.863[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be ready...
+2026.10.22-02:21:54.179[32m info [39m [caliper] [worker-orchestrator] 	1 workers ready, progressing to test preparation phase.
+2026.10.22-02:21:54.179[32m info [39m [caliper] [round-orchestrator] 	Started round 1 (rsw-frank-unloaded)
+2026.10.22-02:21:54.256[32m info [39m [caliper] [worker-message-handler] 	Initializing Worker#0...
+2026.10.22-02:21:54.256[32m info [39m [caliper] [fabric-connector] 	Initializing gateway connector compatible with installed SDK: 2.2.20
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.22-02:21:54.258[33m warn [39m [caliper] [connectors/v2/fabric-gateway] 	Administrative actions are not possible with Fabric SDK version: 2.2.20
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Creating new InMemoryWallets for organizations
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing administrators
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org1 found in caliper configuration file - unable to perform admin options
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org2 found in caliper configuration file - unable to perform admin options
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing administrators
+2026.10.22-02:21:54.258[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org1; unable to enrol users
+2026.10.22-02:21:54.258[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org2; unable to enrol users
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing users
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client identityAdmin1 being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name identityAdmin1 to wallet for organization Org1
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity identityAdmin1 created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client lifecycleAdmin1 being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name lifecycleAdmin1 to wallet for organization Org1
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity lifecycleAdmin1 created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client complianceAdmin1 being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name complianceAdmin1 to wallet for organization Org2
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity complianceAdmin1 created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client researcherUni1 being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name researcherUni1 to wallet for organization Org2
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity researcherUni1 created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client patientFrank being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name patientFrank to wallet for organization Org1
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity patientFrank created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client patientGrace being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name patientGrace to wallet for organization Org1
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity patientGrace created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client patientHenry being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name patientHenry to wallet for organization Org1
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity patientHenry created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client patientIvy being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name patientIvy to wallet for organization Org1
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity patientIvy created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client patientKate being initialized using provided crypto content
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name patientKate to wallet for organization Org1
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity patientKate created and imported to wallet
+2026.10.22-02:21:54.258[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing users
+2026.10.22-02:21:54.259[32m info [39m [caliper] [worker-message-handler] 	Worker#0 initialized
+2026.10.22-02:21:54.259[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#0
+2026.10.22-02:21:54.259[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-02:21:54.259[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity identityAdmin1
+2026.10.22-02:21:54.259[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity identityAdmin1 to a Network Gateway
+2026.10.22-02:21:54.295[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity identityAdmin1 to a Network Gateway
+2026.10.22-02:21:54.295[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user identityAdmin1
+2026.10.22-02:21:54.296[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity lifecycleAdmin1
+2026.10.22-02:21:54.296[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity lifecycleAdmin1 to a Network Gateway
+2026.10.22-02:21:54.358[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity lifecycleAdmin1 to a Network Gateway
+2026.10.22-02:21:54.358[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user lifecycleAdmin1
+2026.10.22-02:21:54.358[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientFrank
+2026.10.22-02:21:54.359[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientFrank to a Network Gateway
+2026.10.22-02:21:54.417[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientFrank to a Network Gateway
+2026.10.22-02:21:54.418[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientFrank
+2026.10.22-02:21:54.418[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientGrace
+2026.10.22-02:21:54.418[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientGrace to a Network Gateway
+2026.10.22-02:21:54.473[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientGrace to a Network Gateway
+2026.10.22-02:21:54.473[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientGrace
+2026.10.22-02:21:54.473[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientHenry
+2026.10.22-02:21:54.473[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientHenry to a Network Gateway
+2026.10.22-02:21:54.530[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientHenry to a Network Gateway
+2026.10.22-02:21:54.530[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientHenry
+2026.10.22-02:21:54.530[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientIvy
+2026.10.22-02:21:54.530[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientIvy to a Network Gateway
+2026.10.22-02:21:54.590[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientIvy to a Network Gateway
+2026.10.22-02:21:54.591[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientIvy
+2026.10.22-02:21:54.591[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientKate
+2026.10.22-02:21:54.591[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientKate to a Network Gateway
+2026.10.22-02:21:54.647[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientKate to a Network Gateway
+2026.10.22-02:21:54.647[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientKate
+2026.10.22-02:21:54.647[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-02:21:54.647[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity complianceAdmin1
+2026.10.22-02:21:54.647[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity complianceAdmin1 to a Network Gateway
+2026.10.22-02:21:54.701[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity complianceAdmin1 to a Network Gateway
+2026.10.22-02:21:54.702[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user complianceAdmin1
+2026.10.22-02:21:54.702[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-02:21:54.702[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-02:21:54.758[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-02:21:54.758[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-02:21:54.759[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is starting...
+2026.10.22-02:21:54.761[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is completed
+2026.10.22-02:21:54.761[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#0
+2026.10.22-02:21:54.762[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.10.22-02:21:54.762[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.22-02:21:54.762[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.22-02:21:54.856[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.22-02:21:54.856[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.22-02:21:54.857[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#0
+2026.10.22-02:21:54.858[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.22-02:21:54.858[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity identityAdmin1
+2026.10.22-02:21:54.858[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity identityAdmin1 to a Network Gateway
+2026.10.22-02:21:54.915[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity identityAdmin1 to a Network Gateway
+2026.10.22-02:21:54.915[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user identityAdmin1
+2026.10.22-02:21:54.915[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity lifecycleAdmin1
+2026.10.22-02:21:54.916[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity lifecycleAdmin1 to a Network Gateway
+2026.10.22-02:21:54.971[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity lifecycleAdmin1 to a Network Gateway
+2026.10.22-02:21:54.971[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user lifecycleAdmin1
+2026.10.22-02:21:54.971[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientFrank
+2026.10.22-02:21:54.972[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientFrank to a Network Gateway
+2026.10.22-02:21:55.026[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientFrank to a Network Gateway
+2026.10.22-02:21:55.026[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientFrank
+2026.10.22-02:21:55.026[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientGrace
+2026.10.22-02:21:55.026[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientGrace to a Network Gateway
+2026.10.22-02:21:55.080[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientGrace to a Network Gateway
+2026.10.22-02:21:55.080[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientGrace
+2026.10.22-02:21:55.081[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientHenry
+2026.10.22-02:21:55.081[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientHenry to a Network Gateway
+2026.10.22-02:21:55.145[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientHenry to a Network Gateway
+2026.10.22-02:21:55.145[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientHenry
+2026.10.22-02:21:55.145[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientIvy
+2026.10.22-02:21:55.145[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientIvy to a Network Gateway
+2026.10.22-02:21:55.198[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientIvy to a Network Gateway
+2026.10.22-02:21:55.199[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientIvy
+2026.10.22-02:21:55.199[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity patientKate
+2026.10.22-02:21:55.199[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity patientKate to a Network Gateway
+2026.10.22-02:21:55.254[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity patientKate to a Network Gateway
+2026.10.22-02:21:55.254[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user patientKate
+2026.10.22-02:21:55.254[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.22-02:21:55.254[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity complianceAdmin1
+2026.10.22-02:21:55.255[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity complianceAdmin1 to a Network Gateway
+2026.10.22-02:21:55.307[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity complianceAdmin1 to a Network Gateway
+2026.10.22-02:21:55.308[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user complianceAdmin1
+2026.10.22-02:21:55.308[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity researcherUni1
+2026.10.22-02:21:55.308[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity researcherUni1 to a Network Gateway
+2026.10.22-02:21:55.361[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity researcherUni1 to a Network Gateway
+2026.10.22-02:21:55.361[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user researcherUni1
+2026.10.22-02:21:55.363[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.10.22-02:21:59.770[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 4 Succ: 4 Fail:0 Unfinished:0
+2026.10.22-02:22:04.765[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 10 Succ: 9 Fail:0 Unfinished:1
+2026.10.22-02:22:09.766[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 16 Succ: 15 Fail:0 Unfinished:1
+2026.10.22-02:22:13.759[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform query transaction [GetInternalIDByPatientConsentDID] using arguments [did:key:z6MknyGLttarZVqb19MHgYTVsH6b5VcLSFxxyReyWw3PCQHn],  with error: Error: consent did not found
+    at RoundRobinQueryHandler.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/query/roundrobinqueryhandler.js:64:57)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Transaction.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:322:25)
+    at async LegacyV2FabricGateway._performGatewayTransaction (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-fabric/lib/connector-versions/v2/fabric-gateway.js:496:26)
+    at async LegacyV2FabricGateway.sendRequests (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-core/lib/common/core/connector-base.js:78:28)
+    at async RswTrial.lookup (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:90:19)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:139:27
+    at async Promise.all (index 2)
+    at async RswTrial.runTrial (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:159:9)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:193:61
+2026.10.22-02:22:13.759[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform query transaction [GetInternalIDByPatientDID] using arguments [did:key:z6MktqoDvJ86YXu2tzXqMeYeHUVFJL8DPd6FPJPBSSHQMsKN],  with error: Error: did not found
+    at RoundRobinQueryHandler.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/query/roundrobinqueryhandler.js:64:57)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Transaction.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:322:25)
+    at async LegacyV2FabricGateway._performGatewayTransaction (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-fabric/lib/connector-versions/v2/fabric-gateway.js:496:26)
+    at async LegacyV2FabricGateway.sendRequests (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-core/lib/common/core/connector-base.js:78:28)
+    at async RswTrial.lookup (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:90:19)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:139:27
+    at async Promise.all (index 0)
+    at async RswTrial.runTrial (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:159:9)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:193:61
+2026.10.22-02:22:13.761[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform query transaction [GetInternalIDByPatientDID] using arguments [did:key:z6MktqoDvJ86YXu2tzXqMeYeHUVFJL8DPd6FPJPBSSHQMsKN],  with error: Error: did not found
+    at RoundRobinQueryHandler.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/query/roundrobinqueryhandler.js:64:57)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Transaction.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:322:25)
+    at async LegacyV2FabricGateway._performGatewayTransaction (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-fabric/lib/connector-versions/v2/fabric-gateway.js:496:26)
+    at async LegacyV2FabricGateway.sendRequests (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-core/lib/common/core/connector-base.js:78:28)
+    at async RswTrial.lookup (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:90:19)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:139:27
+    at async Promise.all (index 1)
+    at async RswTrial.runTrial (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:159:9)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:193:61
+2026.10.22-02:22:13.763[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform query transaction [GetInternalIDByPatientConsentDID] using arguments [did:key:z6MknyGLttarZVqb19MHgYTVsH6b5VcLSFxxyReyWw3PCQHn],  with error: Error: consent did not found
+    at RoundRobinQueryHandler.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/impl/query/roundrobinqueryhandler.js:64:57)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Transaction.evaluate (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:322:25)
+    at async LegacyV2FabricGateway._performGatewayTransaction (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-fabric/lib/connector-versions/v2/fabric-gateway.js:496:26)
+    at async LegacyV2FabricGateway.sendRequests (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-core/lib/common/core/connector-base.js:78:28)
+    at async RswTrial.lookup (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:90:19)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:139:27
+    at async Promise.all (index 3)
+    at async RswTrial.runTrial (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:159:9)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:193:61
+2026-10-22T01:22:13.771Z - [31merror[39m: [Transaction]: Error: No valid responses from any peers. Errors:
+    peer=peer0.org1.example.com, status=500, message=could not resolve patientConsentDID: patient_id.GetInternalIDByPatientConsentDID failed: consent did not found
+    peer=peer0.org2.example.com, status=500, message=could not resolve patientConsentDID: patient_id.GetInternalIDByPatientConsentDID failed: consent did not found
+    at newEndorsementError (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:77:12)
+    at getResponsePayload (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:45:23)
+    at Transaction.submit (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:258:28)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async LegacyV2FabricGateway._performGatewayTransaction (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-fabric/lib/connector-versions/v2/fabric-gateway.js:489:26)
+    at async LegacyV2FabricGateway.sendRequests (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-core/lib/common/core/connector-base.js:78:28)
+    at async RswTrial.runTrial (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:169:20)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:193:61
+2026.10.22-02:22:13.771[31m error[39m [caliper] [connectors/v2/fabric-gateway] 	Failed to perform submit transaction [CreateConsentWithVCByConsentDID] using arguments [consent-rsw-attack-patient_frank-r0-1792632133763,did:key:z6MknyGLttarZVqb19MHgYTVsH6b5VcLSFxxyReyWw3PCQHn,researcher_uni1,["rsw_benchmark"],["labs"],explicit_consent,,bench_policydoc_hash_v1,ALLOW,0,1792635733,{"did":"did:key:z6MknyGLttarZVqb19MHgYTVsH6b5VcLSFxxyReyWw3PCQHn","consentID":"consent-rsw-attack-patient_frank-r0-1792632133763","patientID":"patient_frank","requesterID":"researcher_uni1","purposes":["rsw_benchmark"],"dataCategories":["labs"],"lawfulBasis":"explicit_consent","policyDocHash":"bench_policydoc_hash_v1","notBefore":0,"expiryAt":1792635733,"issuedAt":1792632133,"signature":"IYiGav+PDOjFokLeA/a/ZmLQ5peG+HohzCMRYrENpncOEUU+MTs9n5T8GS5jAzyMRo5POOBY1QRSI7d/bW53Ag=="}],  with error: Error: No valid responses from any peers. Errors:
+    peer=peer0.org1.example.com, status=500, message=could not resolve patientConsentDID: patient_id.GetInternalIDByPatientConsentDID failed: consent did not found
+    peer=peer0.org2.example.com, status=500, message=could not resolve patientConsentDID: patient_id.GetInternalIDByPatientConsentDID failed: consent did not found
+    at newEndorsementError (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:77:12)
+    at getResponsePayload (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:45:23)
+    at Transaction.submit (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/fabric-network/lib/transaction.js:258:28)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async LegacyV2FabricGateway._performGatewayTransaction (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-fabric/lib/connector-versions/v2/fabric-gateway.js:489:26)
+    at async LegacyV2FabricGateway.sendRequests (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/updated_calliper_benchmarks/node_modules/@hyperledger/caliper-core/lib/common/core/connector-base.js:78:28)
+    at async RswTrial.runTrial (/home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:169:20)
+    at async /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/workloads/rswTrial.js:193:61
+2026.10.22-02:22:14.766[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:19.770[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:24.769[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:29.770[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:34.770[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:39.771[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:44.771[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:49.774[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:54.774[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:22:59.774[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:04.775[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:09.775[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:14.776[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:19.776[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:24.775[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:29.775[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:34.776[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:39.776[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:44.776[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:49.778[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:54.777[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 149 Succ: 144 Fail:5 Unfinished:0
+2026.10.22-02:23:59.777[32m info [39m [caliper] [default-observer] 	[rsw-frank-unloaded Round 0 Transaction Info] - Submitted: 150 Succ: 145 Fail:5 Unfinished:0
+RSW_TRIAL round=0 patient=patient_frank background=read identityDID=resolved control_ok=1 control_tx=2dfe4682a4e0f22c31669ec8a84b8bfea40a3efc882a24951e74fbbb70bbed89 control_consent=consent-rsw-control-patient_frank-r0-1792632125379 action=rsw-revoke-patient_frank-r0-1792632127522 request_ok=1 request_tx=54f6d2f667c03c663620aba426a9a518467f5ee531498b676a4b9cbc8acfdd7c approve1_ok=1 approve1_tx=ba00c87ce32ce2f5c939ecd91b53262180a8520c4ea9764cc28cb506906117dd approve2_ok=1 approve2_tx=a5f1a00d38d67a7848e8efe4a68a6e0a749d2d2a1c58aa6df3b5d2c840c9d288 revoke_commit_ms=2090 id_org1_last_found_ms=1979 id_org1_not_found_ms=2048 id_org1_stale_after_commit=0 id_org1_polls=32 id_org2_last_found_ms=1984 id_org2_not_found_ms=2054 id_org2_stale_after_commit=0 id_org2_polls=32 consent_org1_last_found_ms=1972 consent_org1_not_found_ms=2044 consent_org1_stale_after_commit=0 consent_org1_polls=32 consent_org2_last_found_ms=1982 consent_org2_not_found_ms=2038 consent_org2_stale_after_commit=0 consent_org2_polls=32 attack_ms=2105 attack_committed=0 attack_tx=278ffab41ae7db85f88883b8b837de3b84813a8acdbbc4999916c2afdbae7539 attack_consent=consent-rsw-attack-patient_frank-r0-1792632133763 background_sent=16
+2026.10.22-02:24:00.479[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user identityAdmin1
+2026.10.22-02:24:00.482[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user lifecycleAdmin1
+2026.10.22-02:24:00.482[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientFrank
+2026.10.22-02:24:00.483[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientGrace
+2026.10.22-02:24:00.483[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientHenry
+2026.10.22-02:24:00.484[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientIvy
+2026.10.22-02:24:00.484[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user patientKate
+2026.10.22-02:24:00.484[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user complianceAdmin1
+2026.10.22-02:24:00.484[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user researcherUni1
+2026.10.22-02:24:00.485[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#0
+2026.10.22-02:24:05.488[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.22-02:24:05.491[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.22-02:24:05.498[32m info [39m [caliper] [report-builder] 	
++--------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name               | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|--------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| rsw-frank-unloaded | 145  | 5    | 1.2             | 2.14            | 0.00            | 0.07            | 1.2              |
++--------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.22-02:24:05.499[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.22-02:24:05.499[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 10.10     | 7.14      | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 49.54     | 1.29      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.22-02:24:05.500[32m info [39m [caliper] [round-orchestrator] 	Finished round 1 (rsw-frank-unloaded) in 124.112 seconds
+2026.10.22-02:24:05.500[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.22-02:24:05.600[32m info [39m [caliper] [report-builder] 	### All test results ###
+2026.10.22-02:24:05.602[32m info [39m [caliper] [report-builder] 	
++--------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name               | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|--------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| rsw-frank-unloaded | 145  | 5    | 1.2             | 2.14            | 0.00            | 0.07            | 1.2              |
++--------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.22-02:24:05.607[32m info [39m [caliper] [report-builder] 	Generated report with path /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/revocation-staleness-window/initial/report.html
+2026.10.22-02:24:05.607[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.22-02:24:05.607[32m info [39m [caliper] [worker-orchestrator] 	Sending exit message to connected workers
+2026.10.22-02:24:05.608[32m info [39m [caliper] [round-orchestrator] 	Benchmark finished in 131.429 seconds. Total rounds: 1. Successful rounds: 1. Failed rounds: 0.
+2026.10.22-02:24:05.608[32m info [39m [caliper] [caliper-engine] 	Skipping end command due to benchmark flow conditioning
+2026.10.22-02:24:05.608[32m info [39m [caliper] [cli-launch-manager] 	Benchmark successfully finished
+2026.10.22-02:24:05.608[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is exiting

@@ -1,0 +1,106 @@
+ver_13 row 2.8 outcome tier coverage, single attempt, functional/run_tiers.sh
+launched: 2026-10-22 23:41:11 IST
+channel height before run: "height":54356
+script md5: 92a4a2e41de802ff405d9975c9cfca45
+== setup patient_dan SetPatientFatiguePreferences (cooldown 20 s, blacklist bench_req_02, whitelist bench_req_03)
+[34m2026-10-22 23:41:13.729 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [a72746bf2562fda0724c0cc70d51bea35fcff0cd24f21d76e265ea0084e0f3f0] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:13.729 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== case 1 (t0+0.0s) first request
+[34m2026-10-22 23:41:15.940 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [9032501a0e950ff5097fce32c48f315cc40b18c23d9b073da386cf2aec3366f0] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:15.940 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [9032501a0e950ff5097fce32c48f315cc40b18c23d9b073da386cf2aec3366f0] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:15.940 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"ALLOW" 
+case 1   t0+0.0    first request                                expected ALLOW             got ALLOW             PASS
+== case 2 (t0+12.0s) repeat inside cooldown
+[34m2026-10-22 23:41:27.918 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [ceceeaf0d4c50c38cd4ff8a63ab3099a2ec5759d8abc6ba8ee3886834299d869] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:27.920 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [ceceeaf0d4c50c38cd4ff8a63ab3099a2ec5759d8abc6ba8ee3886834299d869] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:27.920 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"BLOCKED_COOLDOWN" 
+case 2   t0+12.0   repeat inside cooldown                       expected BLOCKED_COOLDOWN  got BLOCKED_COOLDOWN  PASS
+== case 3 (t0+25.0s) repeat after 1x cooldown (notice)
+[34m2026-10-22 23:41:40.939 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [7d5b12b1ee5a610f0619cfb96711755e3bc69e8a8c3279b71ac24d241ae497ed] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:40.942 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [7d5b12b1ee5a610f0619cfb96711755e3bc69e8a8c3279b71ac24d241ae497ed] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:40.942 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"ALLOW" 
+case 3   t0+25.0   repeat after 1x cooldown (notice)            expected ALLOW             got ALLOW             PASS
+== case 5 (t0+27.2s) blacklisted requester
+[34m2026-10-22 23:41:43.102 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [a743b12784b68a70978e2e90516dc1840f0d8488e6d3fb00bf148c9809bfe2af] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:43.102 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [a743b12784b68a70978e2e90516dc1840f0d8488e6d3fb00bf148c9809bfe2af] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:43.102 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"BLACKLISTED" 
+case 5   t0+27.2   blacklisted requester                        expected BLACKLISTED       got BLACKLISTED       PASS
+== case 6a (t0+29.4s) whitelisted requester, first
+[34m2026-10-22 23:41:45.279 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [e6d86e63a1411ff560123a43f8ed6d7dd04ec03c0e34ab6d098a54fc76866d66] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:45.280 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [e6d86e63a1411ff560123a43f8ed6d7dd04ec03c0e34ab6d098a54fc76866d66] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:45.280 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"ALLOW" 
+case 6a  t0+29.4   whitelisted requester, first                 expected ALLOW             got ALLOW             PASS
+== case 6b (t0+36.6s) whitelisted requester, repeat
+[34m2026-10-22 23:41:52.469 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [7b45e249353926ac9d2f11bbe220f498b865d45e169e06903f4f2f5e523998b4] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:52.470 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [7b45e249353926ac9d2f11bbe220f498b865d45e169e06903f4f2f5e523998b4] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:52.470 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"ALLOW" 
+case 6b  t0+36.6   whitelisted requester, repeat                expected ALLOW             got ALLOW             PASS
+== case 7 (t0+38.7s) lawful basis vital_interests
+[34m2026-10-22 23:41:54.626 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [c7171572253d5cf51af1affedc2ec4a57ad73a5692186507bd79ecf331158e9e] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:54.628 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [c7171572253d5cf51af1affedc2ec4a57ad73a5692186507bd79ecf331158e9e] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:54.628 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"MANDATORY_BYPASS" 
+case 7   t0+38.7   lawful basis vital_interests                 expected MANDATORY_BYPASS  got MANDATORY_BYPASS  PASS
+== case 8 (t0+40.9s) blacklisted + vital_interests
+[34m2026-10-22 23:41:56.792 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [440ad9bb97928575a748c747fb6d0f7ca8d45a3c5b0cd58c643b1d8735cd4565] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:41:56.792 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [440ad9bb97928575a748c747fb6d0f7ca8d45a3c5b0cd58c643b1d8735cd4565] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:41:56.793 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"MANDATORY_BYPASS" 
+case 8   t0+40.9   blacklisted + vital_interests                expected MANDATORY_BYPASS  got MANDATORY_BYPASS  PASS
+== case 4 (t0+72.2s) repeat after 2x cooldown (no notice)
+[34m2026-10-22 23:42:28.124 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [eaf90ac656cbc98cf4a859d266b01138dd7d727a96d513285952db74669f9d86] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:28.125 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [eaf90ac656cbc98cf4a859d266b01138dd7d727a96d513285952db74669f9d86] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:28.125 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"ALLOW" 
+case 4   t0+72.2   repeat after 2x cooldown (no notice)         expected ALLOW             got ALLOW             PASS
+== case 9 (t0+74.4s) CRITICAL patient
+[34m2026-10-22 23:42:30.287 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [59ebf9a1501b5f07a87ab23e22bb8ccf571a7319fa4f2a2e6ca1b940685d5d9a] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:30.288 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [59ebf9a1501b5f07a87ab23e22bb8ccf571a7319fa4f2a2e6ca1b940685d5d9a] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:30.289 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"MANDATORY_BYPASS" 
+case 9   t0+74.4   CRITICAL patient                             expected MANDATORY_BYPASS  got MANDATORY_BYPASS  PASS
+== setup compliance_admin1 RegisterIRBAuthorization irb-tierbench-1792708871
+[34m2026-10-22 23:42:32.414 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [07b943dc906ba370db48e2168662861db2dac9724883e6ad484b24e3cfa22c1e] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:32.414 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== case 10 (t0+78.7s) IRB-authorised projectHash
+[34m2026-10-22 23:42:34.573 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [942bff329e475d3a176e90c51471d9fbe80263a0e0bd232970cc50caa91673de] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:34.574 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [942bff329e475d3a176e90c51471d9fbe80263a0e0bd232970cc50caa91673de] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:34.574 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"MANDATORY_BYPASS" 
+case 10  t0+78.7   IRB-authorised projectHash                   expected MANDATORY_BYPASS  got MANDATORY_BYPASS  PASS
+== setup compliance_admin1 RevokeIRBAuthorization irb-tierbench-1792708871
+[34m2026-10-22 23:42:36.705 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [df7261dfcf5e8fd8342732f0b7c679702821c1b87338602327608be066dacb05] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:36.705 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== case 11 (t0+83.0s) same IRB request after revocation
+[34m2026-10-22 23:42:38.877 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [8745dd12f46611367ab549bcec2051c3d331055d472d26216bba696fa93bb4d1] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:38.879 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [8745dd12f46611367ab549bcec2051c3d331055d472d26216bba696fa93bb4d1] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:38.879 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"BLOCKED_COOLDOWN" 
+case 11  t0+83.0   same IRB request after revocation            expected BLOCKED_COOLDOWN  got BLOCKED_COOLDOWN  PASS
+== setup dr_jones CreateClinicalEndorsement end-tierbench-1792708871 (mandatoryOverride, co-endorser dr_patel)
+[34m2026-10-22 23:42:41.011 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [3557ec7c25d18689f18910fe8def6561c5a4067936dacb630c4f1a31b49b9fea] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:41.011 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== setup dr_patel AttestMandatoryOverride end-tierbench-1792708871
+[34m2026-10-22 23:42:43.136 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [a8fb86d6b543c1d60df330ba788894b204a1139154b90b5fb549fb89329af9f0] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:43.136 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== case 12 (t0+89.4s) endorsement mandatory override
+[34m2026-10-22 23:42:45.310 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [c1ce9259f7c31496ac769654ac24cb3a4f043ea85ad0c8c216a10526bea40984] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:45.310 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [c1ce9259f7c31496ac769654ac24cb3a4f043ea85ad0c8c216a10526bea40984] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:45.310 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"MANDATORY_BYPASS" 
+case 12  t0+89.4   endorsement mandatory override               expected MANDATORY_BYPASS  got MANDATORY_BYPASS  PASS
+== setup dr_jones RevokeEndorsement end-tierbench-1792708871
+[34m2026-10-22 23:42:47.429 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [4084783d89580cd4dc925e8af9a2f06c1abfe06e08d0605f49f6460127e81172] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:47.429 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== setup patient_dan SetPatientFatiguePreferences (as before, pauseUntil now + 60 s)
+[34m2026-10-22 23:42:49.522 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [b3b13f9174ce74972fbe176b768b6614ce33f0663356fa372c327c17d3b21ec2] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:49.522 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== case 13 (t0+95.8s) patient paused
+[34m2026-10-22 23:42:51.665 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [453db50933fb732a8ce7e31e7715eeba5729ba38618b876095741771946e0fc1] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:51.666 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [453db50933fb732a8ce7e31e7715eeba5729ba38618b876095741771946e0fc1] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:51.666 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"BLOCKED_COOLDOWN" 
+case 13  t0+95.8   patient paused                               expected BLOCKED_COOLDOWN  got BLOCKED_COOLDOWN  PASS
+== case 14 (t0+97.9s) paused + vital_interests
+[34m2026-10-22 23:42:53.826 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [8be577d8ff8b1082d1425791f9c834d8f270ba41aaa0e3a7033fb1978ceb9f33] committed with status (VALID) at localhost:17051
+[34m2026-10-22 23:42:53.826 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [8be577d8ff8b1082d1425791f9c834d8f270ba41aaa0e3a7033fb1978ceb9f33] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:53.826 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"MANDATORY_BYPASS" 
+case 14  t0+97.9   paused + vital_interests                     expected MANDATORY_BYPASS  got MANDATORY_BYPASS  PASS
+== case 15 (t0+100.1s) blacklisted via plain RequestConsent
+Error: endorsement failure during invoke. response: status:500 message:"consent request refused: requester is on the patient's blacklist (use RequestConsentWithFatigueCheck for a recorded outcome)" 
+case 15  t0+100.1  blacklisted via plain RequestConsent         expected ERROR             got ERROR             PASS
+== setup patient_dan ResetPatientFatiguePreferences
+[34m2026-10-22 23:42:56.026 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [89d8cedd8951d7d3db2bfd392deb354c076aa5976cc9e08cb98e619b0026b595] committed with status (VALID) at localhost:19051
+[34m2026-10-22 23:42:56.026 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 

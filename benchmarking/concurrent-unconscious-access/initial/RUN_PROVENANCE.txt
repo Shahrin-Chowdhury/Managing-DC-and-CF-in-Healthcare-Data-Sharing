@@ -1,0 +1,15 @@
+ver_13 benchmark stage, single attempt, run by Last_benchmarking/run_stage.sh
+stage:    Tier_2/concurrent-unconscious-access/initial
+network:  Tier_2/concurrent-unconscious-access/networks/network-config.yaml
+node:     v18.19.1   caliper: 0.4.2 (updated_calliper_benchmarks)
+monitors: Caliper process monitor (monitors_block.yaml); network containers via docker stats (sut_containers.txt)
+workers:  number: 2
+config md5: 342dbe49587caec30f588521716ce25e
+channel height before run: "height":51480
+launched: 2026-10-21 22:59:43 IST
+ended:    2026-10-21 23:01:03 IST
+outcome:  COMPLETE: Total rounds: 5. Successful rounds: 5. Failed rounds: 0
+monitors: process monitor started
+network resources: docker_stats.csv 900 rows; resource_per_round.csv 125 rows
+channel height after run: "height":51490
+word report: concurrent-unconscious-access_initial_results.docx

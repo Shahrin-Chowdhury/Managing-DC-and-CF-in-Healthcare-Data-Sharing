@@ -1,0 +1,8 @@
+ver_13 row 2.8 outcome tier coverage, single attempt, functional/run_tiers.sh
+launched: 2026-10-22 23:41:11 IST
+channel height before run: "height":54356
+script md5: 92a4a2e41de802ff405d9975c9cfca45
+ended:    2026-10-22 23:42:56 IST
+outcome:  COMPLETE: 16 of 16 cases returned the expected tier (ledger check still to run)
+channel height after run: "height":54379
+ids: consentID suffix 1792708871, IRB irb-tierbench-1792708871, endorsement end-tierbench-1792708871

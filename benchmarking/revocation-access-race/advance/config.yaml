@@ -1,0 +1,115 @@
+# Row 2.2, revocation under a concurrent access race. See ../SCENARIO_DESCRIPTION.md.
+#
+# 1 worker. One trial per transaction slot, for patient_jack + researcher_uni1:
+# create a fresh consent and wait for its commit, then send RevokeConsent and
+# RequestAccess (consent branch) offsetMs apart, the access offsetMs after the
+# revoke (negative: access first). Caliper's txNumber and tps count
+# transactions, not trials, and each trial is 3 transactions (create, revoke,
+# access): txNumber = 3 x trials, and tps 0.6 gives about one trial every
+# 5 s. The exact number of trials per round can differ by one, so
+# tools/race_ground_truth.py reports the number that actually ran. A trial
+# with a long offset can overlap the next one's consent creation, which
+# touches only that next trial's own consent.
+# The ledger is the ground truth: tools/race_ground_truth.py reads the block,
+# position and validation code of both racing transactions of every trial.
+# The workload prints one RACE_ROUND line per round
+# (workloads/revocationRaceTrial.js). No setup: patient_jack and
+# researcher_uni1 exist, and patient_jack had no consent before this
+# experiment (read-only check, 22 October 2026).
+#
+# ADVANCE: warmup (txNumber 9, about 3 trials at 0 ms, not used as results),
+# then offsets -2000, -1000, -500, -200, 0, +200, +500, +1000, +2000 and
+# +4000 ms, txNumber 30 each, about 10 trials (11 rounds, about 103 trials).
+
+test:
+  name: revocation-access-race-advance
+  description: >
+    Revocation under a concurrent access race. A fresh consent is revoked by
+    the patient while the requester asks for access under it, at fixed offsets
+    around the revoke, to check on the ledger that no access is ever approved
+    after the revoke that withdrew it.
+  workers:
+    number: 1
+  rounds:
+    - label: warmup
+      txNumber: 9
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: 0 }
+    - label: race-minus2000ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: -2000 }
+    - label: race-minus1000ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: -1000 }
+    - label: race-minus500ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: -500 }
+    - label: race-minus200ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: -200 }
+    - label: race-0ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: 0 }
+    - label: race-plus200ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: 200 }
+    - label: race-plus500ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: 500 }
+    - label: race-plus1000ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: 1000 }
+    - label: race-plus2000ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: 2000 }
+    - label: race-plus4000ms
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 0.6 } }
+      workload:
+        module: Tier_2/revocation-access-race/workloads/revocationRaceTrial.js
+        arguments: { offsetMs: 4000 }
+
+# Resource monitors, copied verbatim from Last_benchmarking/monitors_block.yaml
+# (master copy, with the reasoning behind every value). Process monitor only:
+# network container CPU and memory are sampled by run_stage.sh with docker
+# stats, because Caliper's docker monitor fails on this install.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]

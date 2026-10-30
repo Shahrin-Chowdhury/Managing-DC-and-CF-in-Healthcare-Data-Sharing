@@ -1,0 +1,4 @@
+round,label,offset_ms,trials,approved_before_revoke,rejected_MVCC_READ_CONFLICT,caliper_disagrees
+1,race-minus1000ms,-1000,3,3,0,0
+2,race-0ms,0,3,0,3,0
+3,race-plus1000ms,1000,3,0,3,0

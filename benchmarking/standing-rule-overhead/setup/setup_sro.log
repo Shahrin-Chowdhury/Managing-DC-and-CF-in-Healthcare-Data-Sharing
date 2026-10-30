@@ -1,0 +1,68 @@
+setup started 2026-10-22 03:12:34 IST
+== RegisterParticipant bench_req_01: VALID 
+== RegisterParticipant bench_req_02: VALID 
+== RegisterParticipant bench_req_03: VALID 
+== RegisterParticipant bench_req_04: VALID 
+== RegisterParticipant bench_req_05: VALID 
+== RegisterParticipant bench_req_06: VALID 
+== RegisterParticipant bench_req_07: VALID 
+== RegisterParticipant bench_req_08: VALID 
+== RegisterParticipant bench_req_09: VALID 
+== RegisterParticipant bench_req_10: VALID 
+== RegisterParticipant bench_req_11: VALID 
+== RegisterParticipant bench_req_12: VALID 
+== RegisterParticipant bench_req_13: VALID 
+== RegisterParticipant bench_req_14: VALID 
+== RegisterParticipant bench_req_15: VALID 
+== RegisterParticipant bench_req_16: VALID 
+== RegisterParticipant bench_req_17: VALID 
+== RegisterParticipant bench_req_18: VALID 
+== RegisterParticipant bench_req_19: VALID 
+== RegisterParticipant bench_req_20: VALID 
+== RegisterParticipant bench_req_21: VALID 
+== RegisterParticipant bench_req_22: VALID 
+== RegisterParticipant bench_req_23: VALID 
+== RegisterParticipant bench_req_24: VALID 
+== RegisterParticipant bench_req_25: VALID 
+== RegisterParticipant bench_req_26: VALID 
+== RegisterParticipant bench_req_27: VALID 
+== RegisterParticipant bench_req_28: VALID 
+== RegisterParticipant bench_req_29: VALID 
+== RegisterParticipant bench_req_30: VALID 
+== RegisterParticipant bench_req_31: VALID 
+== RegisterParticipant bench_req_32: VALID 
+== RegisterParticipant bench_req_33: VALID 
+== RegisterParticipant bench_req_34: VALID 
+== RegisterParticipant bench_req_35: VALID 
+== RegisterParticipant bench_req_36: VALID 
+== RegisterParticipant bench_req_37: VALID 
+== RegisterParticipant bench_req_38: VALID 
+== RegisterParticipant bench_req_39: VALID 
+== RegisterParticipant bench_req_40: VALID 
+== CreateConsentTemplate tpl_sro_patient_bob: VALID 
+== CreateConsentTemplate tpl_sro_patient_jack: VALID 
+== waiting 8 s for the 5 s cooling-off
+== promote tpl_sro_patient_bob (RequestConsentWithFatigueCheck): VALID payload:"AUTO_APPROVED"
+== promote tpl_sro_patient_jack (RequestConsentWithFatigueCheck): VALID payload:"AUTO_APPROVED"
+== seed blocked pool patient_eve x bench_req_16: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_17: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_18: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_19: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_20: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_21: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_22: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_23: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_24: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_25: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_26: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_27: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_28: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_29: VALID payload:"ALLOW"
+== seed blocked pool patient_eve x bench_req_30: VALID payload:"ALLOW"
+== read-only checks
+IsParticipantActive bench_req_01: true
+IsParticipantActive bench_req_40: true
+GetMyConsentTemplates patient_bob: [('tpl_sro_patient_bob', 'ACTIVE', 1)]
+GetMyConsentTemplates patient_jack: [('tpl_sro_patient_jack', 'ACTIVE', 1)]
+channel height: "height":53178
+setup complete

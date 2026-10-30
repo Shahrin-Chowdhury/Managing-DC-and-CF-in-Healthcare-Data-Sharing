@@ -1,0 +1,4 @@
+round,label,failed,mvcc,phantom,endorsement,timeout,other,other_sample
+1,race-minus1000ms,0,0,0,0,0,0,
+2,race-0ms,3,3,0,0,0,0,
+3,race-plus1000ms,3,3,0,0,0,0,

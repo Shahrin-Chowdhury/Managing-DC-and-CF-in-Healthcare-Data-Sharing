@@ -1,0 +1,11 @@
+round,label,path,workers,sent,committed,failed,approved,denied,unknown
+1,burst-1,patient_crita_twoscenario,1,10,10,0,10,0,0
+1,burst-1,patient_critb_twoscenario,1,10,10,0,10,0,0
+2,burst-2,patient_crita_twoscenario,1,10,10,0,10,0,0
+2,burst-2,patient_critb_twoscenario,1,10,10,0,10,0,0
+3,burst-3,patient_crita_twoscenario,1,10,10,0,10,0,0
+3,burst-3,patient_critb_twoscenario,1,10,10,0,10,0,0
+4,burst-4,patient_crita_twoscenario,1,10,10,0,10,0,0
+4,burst-4,patient_critb_twoscenario,1,10,10,0,10,0,0
+5,burst-5,patient_crita_twoscenario,1,10,10,0,10,0,0
+5,burst-5,patient_critb_twoscenario,1,10,10,0,10,0,0

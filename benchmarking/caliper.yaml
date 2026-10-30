@@ -1,0 +1,36 @@
+# Caliper project configuration for the ver_13 benchmark workspace.
+#
+# Auto-loaded by Caliper from the workspace directory
+# (caliper-core/lib/common/config/Config.js:247). Command line flags outrank
+# this file, so the equivalent --caliper-fabric-timeout-invokeorquery flag is
+# deliberately NOT passed by the runner, leaving this file as the single source.
+#
+# Why this setting exists here
+# ----------------------------
+# caliper-fabric 0.4.2 reads this value as milliseconds, as its own
+# default.yaml:211 states ("The default timeout in milliseconds to use for
+# invoking or querying transactions"), and then hands the number straight to
+# fabric-network as eventHandlerOptions.commitTimeout
+# (connector-versions/v2/FabricGateway.js:270), which fabric-network documents
+# as SECONDS (gateway.js:84) and applies as commitTimeout * 1000 ms
+# (impl/event/transactioneventhandler.js:140).
+#
+# So Caliper's default of 60000 becomes a 16 hour 40 minute deadline on the
+# commit-event wait. That is why a missed commit event looked like a permanent
+# hang: the ver_13 ladder froze three times with one transaction outstanding,
+# and the ledger confirmed all 46 transactions of each stalled round had
+# actually committed, sequence 1 to 46 with no gaps. The network was fine; the
+# client was waiting inside a deadline nobody intended to set.
+#
+# 45 is therefore read as 45 seconds. Normal observed latency on this network
+# is about 2.2 s, so 45 s cannot be reached by a healthy transaction. A missed
+# event now fails that one transaction and the round continues, which lets the
+# 22 round ladder finish in one process and produce a single genuine Caliper
+# report.html.
+#
+# This changes nothing about the chaincodes. It is a client side measurement
+# setting only.
+caliper:
+  fabric:
+    timeout:
+      invokeorquery: 45

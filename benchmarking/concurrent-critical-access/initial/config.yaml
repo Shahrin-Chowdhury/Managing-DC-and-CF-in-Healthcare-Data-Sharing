@@ -1,0 +1,67 @@
+# CMCAC-1, concurrent critical access across two unrelated patients. See
+# ../SCENARIO_DESCRIPTION.md.
+#
+# 2 workers, each bound by its index to one (patient, clinician, org) pair:
+#   worker 0  patient_crita_twoscenario  dr_jones  Org1
+#   worker 1  patient_critb_twoscenario  dr_patel  Org2
+# Both patients CRITICAL (setup/setup_cmcac.sh, run once before this stage).
+# Every call is data_access.RequestAccess on the break-glass branch. Caliper
+# splits each round's txNumber and rate evenly over the two workers, so the
+# two patients always run at the same time and at the same rate.
+# One call per transaction, no client-side retry. The workload reads the
+# returned value and prints one ACCESS_ROUND line per worker per round with
+# the approved and denied counts (workloads/concurrentCriticalAccess.js).
+#
+# INITIAL: 5 bursts of 20 tx at 10 TPS (10 calls per patient per burst).
+
+test:
+  name: concurrent-critical-access-initial
+  description: >
+    Concurrent critical access. Two unrelated CRITICAL patients, each with
+    their own clinician and organisation, are accessed through the
+    break-glass branch of data_access.RequestAccess at the same time, to check
+    that neither patient's access interferes with the other's.
+  workers:
+    number: 2
+  rounds:
+    - label: burst-1
+      txNumber: 20
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/concurrent-critical-access/workloads/concurrentCriticalAccess.js
+    - label: burst-2
+      txNumber: 20
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/concurrent-critical-access/workloads/concurrentCriticalAccess.js
+    - label: burst-3
+      txNumber: 20
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/concurrent-critical-access/workloads/concurrentCriticalAccess.js
+    - label: burst-4
+      txNumber: 20
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/concurrent-critical-access/workloads/concurrentCriticalAccess.js
+    - label: burst-5
+      txNumber: 20
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/concurrent-critical-access/workloads/concurrentCriticalAccess.js
+
+# Resource monitors, copied verbatim from Last_benchmarking/monitors_block.yaml
+# (master copy, with the reasoning behind every value). Process monitor only:
+# network container CPU and memory are sampled by run_stage.sh with docker
+# stats, because Caliper's docker monitor fails on this install.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]

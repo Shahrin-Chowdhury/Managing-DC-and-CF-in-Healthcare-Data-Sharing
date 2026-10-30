@@ -1,0 +1,52 @@
+# RSW-1, revocation staleness window. See ../SCENARIO_DESCRIPTION.md.
+#
+# 1 worker, one round per patient, one trial per round. The patient's Consent
+# DID key is treated as stolen: a control consent with it, then the
+# multi-signature revocation (identity_admin1 requests, compliance_admin1 and
+# lifecycle_admin1 approve), then both DID lookups read every 50 ms on each
+# organisation's peer until they return "not found", then an attack consent
+# with the same key (workloads/rswTrial.js). The trial starts 10 s into the
+# round. Every transaction slot sends one background call: a read of
+# patient_alice's health state at 1 TPS (unloaded) or a standard-path
+# RequestAccess at 20 TPS (loaded, using the
+# Tier_2/emergency-vs-standard-latency setup consent, valid to 28 October
+# 2026). Each round lasts 60 s and its cleanup waits for the trial.
+# IRREVERSIBLE: every round permanently revokes its patient. A patient
+# cannot be used again, so a failed round cannot be repeated with the same
+# patient.
+#
+# INITIAL: patient_frank, unloaded (1 round).
+
+test:
+  name: revocation-staleness-window-initial
+  description: >
+    Revocation staleness window. A patient whose Consent DID key is treated as
+    stolen is revoked through the two-approval governance flow, while both DID
+    lookups are read on each peer, to measure how long after the revocation
+    commits the identity can still be resolved, and whether the stolen key can
+    author a consent afterwards.
+  workers:
+    number: 1
+  rounds:
+    - label: rsw-frank-unloaded
+      txDuration: 60
+      rateControl: { type: fixed-rate, opts: { tps: 1 } }
+      workload:
+        module: Tier_2/revocation-staleness-window/workloads/rswTrial.js
+        arguments: { patient: patient_frank, invoker: patientFrank, consentWallet: patient_frank_consent, background: read }
+
+# Resource monitors, copied verbatim from Last_benchmarking/monitors_block.yaml
+# (master copy, with the reasoning behind every value). Process monitor only:
+# network container CPU and memory are sampled by run_stage.sh with docker
+# stats, because Caliper's docker monitor fails on this install.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]

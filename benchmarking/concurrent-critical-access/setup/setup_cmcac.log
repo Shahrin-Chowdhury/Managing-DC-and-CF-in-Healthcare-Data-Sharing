@@ -1,0 +1,35 @@
+== RegisterPatientByAdmin patient_crita_twoscenario
+[34m2026-10-21 21:30:16.586 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [713eee97d6b744d6b747a12ba7faa63db8679160b21d9f4120356f3b849ab5a1] committed with status (VALID) at localhost:19051
+[34m2026-10-21 21:30:16.590 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [713eee97d6b744d6b747a12ba7faa63db8679160b21d9f4120356f3b849ab5a1] committed with status (VALID) at localhost:17051
+[34m2026-10-21 21:30:16.590 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"EXT-BENCH-CMCAC-A-V13" 
+== RegisterEmergencyGovernance patient_crita_twoscenario (dr_jones)
+[34m2026-10-21 21:30:18.727 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [701866ff131d95dbe5274fe6bb7eb3e52b749f15d6f0a014c90552d2febf6a0a] committed with status (VALID) at localhost:19051
+[34m2026-10-21 21:30:18.733 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [701866ff131d95dbe5274fe6bb7eb3e52b749f15d6f0a014c90552d2febf6a0a] committed with status (VALID) at localhost:17051
+[34m2026-10-21 21:30:18.733 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== UpdateHealthState patient_crita_twoscenario CRITICAL (dr_jones)
+[34m2026-10-21 21:30:20.843 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [3ef25784d652521866ee376aa516b05d935675338f5f963f915f07b6b77faebf] committed with status (VALID) at localhost:19051
+[34m2026-10-21 21:30:20.844 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [3ef25784d652521866ee376aa516b05d935675338f5f963f915f07b6b77faebf] committed with status (VALID) at localhost:17051
+[34m2026-10-21 21:30:20.844 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== RegisterPatientByAdmin patient_critb_twoscenario
+[34m2026-10-21 21:30:22.979 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [79ab0714bf3796ee5723e7167318fcb6c32e92731a19b6df37bbb37969102133] committed with status (VALID) at localhost:17051
+[34m2026-10-21 21:30:22.980 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [79ab0714bf3796ee5723e7167318fcb6c32e92731a19b6df37bbb37969102133] committed with status (VALID) at localhost:19051
+[34m2026-10-21 21:30:22.981 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"EXT-BENCH-CMCAC-B-V13" 
+== RegisterEmergencyGovernance patient_critb_twoscenario (dr_patel)
+[34m2026-10-21 21:30:25.096 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [678d831f6c8fd18135de6157806ed3415af275ee13250b5b3d5cb5c59c411c0b] committed with status (VALID) at localhost:17051
+[34m2026-10-21 21:30:25.097 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [678d831f6c8fd18135de6157806ed3415af275ee13250b5b3d5cb5c59c411c0b] committed with status (VALID) at localhost:19051
+[34m2026-10-21 21:30:25.097 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== UpdateHealthState patient_critb_twoscenario CRITICAL (dr_patel)
+[34m2026-10-21 21:30:27.226 IST [chaincodeCmd] ClientWait -> INFO 001[0m txid [6dc7bb16a20470f3c89fed118307b888175a9a2af5c6167ab742f047c6f5c3f7] committed with status (VALID) at localhost:17051
+[34m2026-10-21 21:30:27.226 IST [chaincodeCmd] ClientWait -> INFO 002[0m txid [6dc7bb16a20470f3c89fed118307b888175a9a2af5c6167ab742f047c6f5c3f7] committed with status (VALID) at localhost:19051
+[34m2026-10-21 21:30:27.226 IST [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+== read-only checks
+GetHealthState patient_crita_twoscenario: CRITICAL
+ValidatePatientForAccess patient_crita_twoscenario: true
+CanInitiateEmergency dr_jones: true
+simulated RequestAccess patient_crita_twoscenario as dr_jones: true
+GetHealthState patient_critb_twoscenario: CRITICAL
+ValidatePatientForAccess patient_critb_twoscenario: true
+CanInitiateEmergency dr_patel: true
+simulated RequestAccess patient_critb_twoscenario as dr_patel: true
+channel height: "height":51150
+setup complete

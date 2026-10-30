@@ -1,0 +1,15 @@
+ver_13 benchmark stage, single attempt, run by Last_benchmarking/run_stage.sh
+stage:    Tier_2/revocation-staleness-window/initial
+network:  Tier_2/revocation-staleness-window/networks/network-config.yaml
+node:     v18.19.1   caliper: 0.4.2 (updated_calliper_benchmarks)
+monitors: Caliper process monitor (monitors_block.yaml); network containers via docker stats (sut_containers.txt)
+workers:  number: 1
+config md5: b453381b2d1ac3ea43e51ef97c3c58cb
+channel height before run: "height":52889
+launched: 2026-10-22 02:21:53 IST
+ended:    2026-10-22 02:24:13 IST
+outcome:  COMPLETE: Total rounds: 1. Successful rounds: 1. Failed rounds: 0
+monitors: process monitor started
+network resources: docker_stats.csv 1625 rows; resource_per_round.csv 25 rows
+channel height after run: "height":52893
+word report: revocation-staleness-window_initial_results.docx

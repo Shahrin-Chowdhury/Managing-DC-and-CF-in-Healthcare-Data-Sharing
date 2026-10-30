@@ -1,0 +1,537 @@
+2026.10.21-22:59:43.320[32m info [39m [caliper] [cli-launch-manager] 	Set workspace path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking
+2026.10.21-22:59:43.321[32m info [39m [caliper] [cli-launch-manager] 	Set benchmark configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/concurrent-unconscious-access/initial/config.yaml
+2026.10.21-22:59:43.321[32m info [39m [caliper] [cli-launch-manager] 	Set network configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/concurrent-unconscious-access/networks/network-config.yaml
+2026.10.21-22:59:43.322[32m info [39m [caliper] [cli-launch-manager] 	Set SUT type: fabric
+2026.10.21-22:59:43.337[32m info [39m [caliper] [benchmark-validator] 	No observer specified, will default to `none`
+2026.10.21-22:59:43.337[32m info [39m [caliper] [caliper-engine] 	Starting benchmark flow
+2026.10.21-22:59:43.630[32m info [39m [caliper] [fabric-connector] 	Initializing gateway connector compatible with installed SDK: 2.2.20
+2026.10.21-22:59:43.662[32m info [39m [caliper] [caliper-engine] 	Skipping start commands due to benchmark flow conditioning
+2026.10.21-22:59:43.662[32m info [39m [caliper] [caliper-engine] 	Skipping initialization phase due to benchmark flow conditioning
+2026.10.21-22:59:43.662[32m info [39m [caliper] [caliper-engine] 	Skipping install smart contract phase due to benchmark flow conditioning
+2026.10.21-22:59:43.663[32m info [39m [caliper] [monitor.js] 	Attempting to create resource monitor of type process
+2026.10.21-22:59:43.664[32m info [39m [caliper] [default-observer] 	Observer interval set to 5000 seconds
+2026.10.21-22:59:43.665[32m info [39m [caliper] [round-orchestrator] 	Preparing worker connections
+2026.10.21-22:59:43.665[32m info [39m [caliper] [worker-orchestrator] 	Launching worker 1 of 2
+2026.10.21-22:59:43.669[32m info [39m [caliper] [worker-orchestrator] 	Launching worker 2 of 2
+2026.10.21-22:59:43.670[32m info [39m [caliper] [worker-orchestrator] 	Messenger not configured, entering configure phase...
+2026.10.21-22:59:43.671[32m info [39m [caliper] [worker-orchestrator] 	No existing workers detected, entering worker launch phase...
+2026.10.21-22:59:43.671[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 2 workers to be connected...
+2026.10.21-22:59:43.850[32m info [39m [caliper] [cli-launch-worker] 	Set workspace path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking
+2026.10.21-22:59:43.850[32m info [39m [caliper] [cli-launch-worker] 	Set benchmark configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/concurrent-unconscious-access/initial/config.yaml
+2026.10.21-22:59:43.850[32m info [39m [caliper] [cli-launch-worker] 	Set network configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/concurrent-unconscious-access/networks/network-config.yaml
+2026.10.21-22:59:43.851[32m info [39m [caliper] [cli-launch-worker] 	Set SUT type: fabric
+2026.10.21-22:59:43.856[32m info [39m [caliper] [cli-launch-worker] 	Set workspace path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking
+2026.10.21-22:59:43.856[32m info [39m [caliper] [cli-launch-worker] 	Set benchmark configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/concurrent-unconscious-access/initial/config.yaml
+2026.10.21-22:59:43.857[32m info [39m [caliper] [cli-launch-worker] 	Set network configuration path: /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/concurrent-unconscious-access/networks/network-config.yaml
+2026.10.21-22:59:43.857[32m info [39m [caliper] [cli-launch-worker] 	Set SUT type: fabric
+2026.10.21-22:59:43.883[32m info [39m [caliper] [worker-orchestrator] 	2 workers connected, progressing to worker assignment phase.
+2026.10.21-22:59:43.883[32m info [39m [caliper] [worker-orchestrator] 	Workers currently unassigned, awaiting index assignment...
+2026.10.21-22:59:43.884[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 2 workers to be assigned...
+2026.10.21-22:59:43.894[32m info [39m [caliper] [worker-orchestrator] 	2 workers assigned, progressing to worker initialization phase.
+2026.10.21-22:59:43.894[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 2 workers to be ready...
+2026.10.21-22:59:43.895[32m info [39m [caliper] [worker-message-handler] 	Initializing Worker#1...
+2026.10.21-22:59:44.203[32m info [39m [caliper] [fabric-connector] 	Initializing gateway connector compatible with installed SDK: 2.2.20
+2026.10.21-22:59:44.230[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.21-22:59:44.231[33m warn [39m [caliper] [connectors/v2/fabric-gateway] 	Administrative actions are not possible with Fabric SDK version: 2.2.20
+2026.10.21-22:59:44.231[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.21-22:59:44.231[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Creating new InMemoryWallets for organizations
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing administrators
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org1 found in caliper configuration file - unable to perform admin options
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org2 found in caliper configuration file - unable to perform admin options
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing administrators
+2026.10.21-22:59:44.232[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org1; unable to enrol users
+2026.10.21-22:59:44.232[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org2; unable to enrol users
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing users
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client drReyes being initialized using provided crypto content
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name drReyes to wallet for organization Org1
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity drReyes created and imported to wallet
+2026.10.21-22:59:44.232[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client drSmith being initialized using provided crypto content
+2026.10.21-22:59:44.233[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name drSmith to wallet for organization Org1
+2026.10.21-22:59:44.233[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity drSmith created and imported to wallet
+2026.10.21-22:59:44.233[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing users
+2026.10.21-22:59:44.234[32m info [39m [caliper] [worker-message-handler] 	Worker#1 initialized
+2026.10.21-22:59:44.238[32m info [39m [caliper] [worker-orchestrator] 	2 workers ready, progressing to test preparation phase.
+2026.10.21-22:59:44.238[32m info [39m [caliper] [round-orchestrator] 	Started round 1 (burst-1)
+2026.10.21-22:59:44.239[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#1 for Round#0
+2026.10.21-22:59:44.241[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:44.241[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:44.242[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.324[32m info [39m [caliper] [worker-message-handler] 	Initializing Worker#0...
+2026.10.21-22:59:44.324[32m info [39m [caliper] [fabric-connector] 	Initializing gateway connector compatible with installed SDK: 2.2.20
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.21-22:59:44.325[33m warn [39m [caliper] [connectors/v2/fabric-gateway] 	Administrative actions are not possible with Fabric SDK version: 2.2.20
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Fabric SDK version: 2.2.20; TLS: server
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Creating new InMemoryWallets for organizations
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing administrators
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org1 found in caliper configuration file - unable to perform admin options
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	No admin.Org2 found in caliper configuration file - unable to perform admin options
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing administrators
+2026.10.21-22:59:44.325[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org1; unable to enrol users
+2026.10.21-22:59:44.325[33m warn [39m [caliper] [identityHelper] 	No CA provided for org Org2; unable to enrol users
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Initializing users
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client drReyes being initialized using provided crypto content
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name drReyes to wallet for organization Org1
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity drReyes created and imported to wallet
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Client drSmith being initialized using provided crypto content
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Adding identity for name drSmith to wallet for organization Org1
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Identity drSmith created and imported to wallet
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Completed initializing users
+2026.10.21-22:59:44.325[32m info [39m [caliper] [worker-message-handler] 	Worker#0 initialized
+2026.10.21-22:59:44.325[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#0
+2026.10.21-22:59:44.325[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:44.347[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:44.347[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.363[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.363[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:44.364[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:44.364[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.365[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.365[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:44.366[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:44.366[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.428[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.428[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:44.428[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:44.429[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is starting...
+2026.10.21-22:59:44.430[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.430[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:44.430[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:44.431[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 0 is starting...
+2026.10.21-22:59:44.431[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is completed
+2026.10.21-22:59:44.431[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#0
+2026.10.21-22:59:44.433[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 0 is completed
+2026.10.21-22:59:44.433[32m info [39m [caliper] [worker-message-handler] 	Worker#1 prepared for Round#0
+2026.10.21-22:59:44.433[32m info [39m [caliper] [worker-orchestrator] 	2 workers prepared, progressing to test phase.
+2026.10.21-22:59:44.433[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.21-22:59:44.433[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.21-22:59:44.565[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.21-22:59:44.565[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.21-22:59:44.566[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#0
+2026.10.21-22:59:44.566[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:44.566[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:44.566[32m info [39m [caliper] [worker-message-handler] 	Worker#1 is starting Round#0
+2026.10.21-22:59:44.566[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.567[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:44.567[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:44.567[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.628[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.629[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:44.629[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:44.629[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.631[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:44.632[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:44.632[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:44.632[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.693[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.693[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:44.693[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:44.694[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:44.694[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.10.21-22:59:44.695[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:44.695[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:44.696[32m info [39m [caliper] [caliper-worker] 	Worker #1 starting workload loop
+ACCESS_ROUND round=0 worker=0 path=patient_unc_alpha sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-22:59:47.700[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+ACCESS_ROUND round=0 worker=1 path=patient_unc_beta sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-22:59:47.700[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-22:59:47.701[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-22:59:47.701[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-22:59:47.701[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#0
+2026.10.21-22:59:47.702[32m info [39m [caliper] [worker-message-handler] 	Worker#1 finished Round#0
+2026.10.21-22:59:52.712[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.21-22:59:52.712[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.21-22:59:52.714[32m info [39m [caliper] [report-builder] 	
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name    | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-1 | 20   | 0    | 11.1            | 0.98            | 0.13            | 0.55            | 10.4             |
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.21-22:59:52.715[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.21-22:59:52.715[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 14.66     | 9.51      | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 26.27     | 4.06      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.21-22:59:52.716[32m info [39m [caliper] [round-orchestrator] 	Finished round 1 (burst-1) in 2.005 seconds
+2026.10.21-22:59:52.716[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.21-22:59:52.817[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.10.21-22:59:57.820[32m info [39m [caliper] [round-orchestrator] 	Started round 2 (burst-2)
+2026.10.21-22:59:57.823[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#1
+2026.10.21-22:59:57.824[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#1 for Round#1
+2026.10.21-22:59:57.824[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:57.824[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:57.825[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:57.825[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:57.825[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:57.825[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:57.886[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:57.886[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:57.886[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:57.886[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:57.892[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:57.893[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:57.893[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:57.893[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:57.960[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:57.960[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:57.960[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:57.960[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:57.960[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:57.961[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 1 is starting...
+2026.10.21-22:59:57.961[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:57.961[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 1 is completed
+2026.10.21-22:59:57.961[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 1 is starting...
+2026.10.21-22:59:57.961[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#1
+2026.10.21-22:59:57.963[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 1 is completed
+2026.10.21-22:59:57.963[32m info [39m [caliper] [worker-message-handler] 	Worker#1 prepared for Round#1
+2026.10.21-22:59:57.963[32m info [39m [caliper] [worker-orchestrator] 	2 workers prepared, progressing to test phase.
+2026.10.21-22:59:57.963[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.21-22:59:57.964[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.21-22:59:58.068[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.21-22:59:58.068[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.21-22:59:58.069[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#1
+2026.10.21-22:59:58.069[32m info [39m [caliper] [worker-message-handler] 	Worker#1 is starting Round#1
+2026.10.21-22:59:58.069[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:58.069[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-22:59:58.069[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:58.069[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-22:59:58.069[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:58.069[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-22:59:58.127[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:58.128[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:58.128[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:58.128[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:58.131[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-22:59:58.131[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-22:59:58.131[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-22:59:58.131[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-22:59:58.191[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:58.191[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-22:59:58.191[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:58.192[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-22:59:58.192[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:58.192[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-22:59:58.192[32m info [39m [caliper] [caliper-worker] 	Worker #1 starting workload loop
+2026.10.21-22:59:58.193[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+ACCESS_ROUND round=1 worker=0 path=patient_unc_alpha sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:01.198[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:01.199[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+ACCESS_ROUND round=1 worker=1 path=patient_unc_beta sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:01.199[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:01.199[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#1
+2026.10.21-23:00:01.199[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-23:00:01.200[32m info [39m [caliper] [worker-message-handler] 	Worker#1 finished Round#1
+2026.10.21-23:00:06.203[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.21-23:00:06.203[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.21-23:00:06.205[32m info [39m [caliper] [report-builder] 	
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name    | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-2 | 20   | 0    | 11.1            | 0.96            | 0.15            | 0.56            | 10.2             |
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.21-23:00:06.205[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.21-23:00:06.205[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 16.83     | 11.69     | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 24.78     | 3.79      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.21-23:00:06.205[32m info [39m [caliper] [round-orchestrator] 	Finished round 2 (burst-2) in 2.006 seconds
+2026.10.21-23:00:06.205[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.21-23:00:06.305[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.10.21-23:00:11.309[32m info [39m [caliper] [round-orchestrator] 	Started round 3 (burst-3)
+2026.10.21-23:00:11.310[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#2
+2026.10.21-23:00:11.310[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:11.310[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:11.311[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.311[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#1 for Round#2
+2026.10.21-23:00:11.312[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:11.312[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:11.312[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.376[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.376[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:11.376[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:11.376[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.376[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.377[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:11.377[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:11.377[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.435[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.435[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:11.436[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:11.436[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 2 is starting...
+2026.10.21-23:00:11.438[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 2 is completed
+2026.10.21-23:00:11.438[32m info [39m [caliper] [worker-message-handler] 	Worker#1 prepared for Round#2
+2026.10.21-23:00:11.441[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.442[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:11.442[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:11.442[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 2 is starting...
+2026.10.21-23:00:11.443[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 2 is completed
+2026.10.21-23:00:11.443[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#2
+2026.10.21-23:00:11.443[32m info [39m [caliper] [worker-orchestrator] 	2 workers prepared, progressing to test phase.
+2026.10.21-23:00:11.444[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.21-23:00:11.444[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.21-23:00:11.542[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.21-23:00:11.542[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.21-23:00:11.543[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#2
+2026.10.21-23:00:11.543[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:11.543[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:11.543[32m info [39m [caliper] [worker-message-handler] 	Worker#1 is starting Round#2
+2026.10.21-23:00:11.543[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.543[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:11.543[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:11.543[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.599[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.600[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:11.600[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:11.600[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.601[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:11.601[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:11.601[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:11.601[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.658[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.658[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:11.658[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:11.659[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:11.659[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:11.659[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:11.659[32m info [39m [caliper] [caliper-worker] 	Worker #1 starting workload loop
+2026.10.21-23:00:11.660[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+ACCESS_ROUND round=2 worker=1 path=patient_unc_beta sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:14.666[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:14.666[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-23:00:14.667[32m info [39m [caliper] [worker-message-handler] 	Worker#1 finished Round#2
+ACCESS_ROUND round=2 worker=0 path=patient_unc_alpha sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:14.668[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:14.669[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-23:00:14.669[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#2
+2026.10.21-23:00:19.671[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.21-23:00:19.671[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.21-23:00:19.673[32m info [39m [caliper] [report-builder] 	
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name    | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-3 | 20   | 0    | 11.1            | 0.96            | 0.16            | 0.56            | 10.2             |
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.21-23:00:19.673[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.21-23:00:19.674[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 14.00     | 10.75     | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 17.54     | 2.89      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.21-23:00:19.674[32m info [39m [caliper] [round-orchestrator] 	Finished round 3 (burst-3) in 2.008 seconds
+2026.10.21-23:00:19.674[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.21-23:00:19.774[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.10.21-23:00:24.776[32m info [39m [caliper] [round-orchestrator] 	Started round 4 (burst-4)
+2026.10.21-23:00:24.778[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#3
+2026.10.21-23:00:24.779[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:24.779[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:24.780[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:24.780[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#1 for Round#3
+2026.10.21-23:00:24.781[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:24.781[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:24.782[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:24.848[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:24.849[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:24.849[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:24.849[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:24.857[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:24.857[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:24.857[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:24.857[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:24.910[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:24.910[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:24.911[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:24.911[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 3 is starting...
+2026.10.21-23:00:24.913[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 3 is completed
+2026.10.21-23:00:24.913[32m info [39m [caliper] [worker-message-handler] 	Worker#1 prepared for Round#3
+2026.10.21-23:00:24.919[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:24.919[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:24.919[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:24.919[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 3 is starting...
+2026.10.21-23:00:24.920[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 3 is completed
+2026.10.21-23:00:24.920[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#3
+2026.10.21-23:00:24.920[32m info [39m [caliper] [worker-orchestrator] 	2 workers prepared, progressing to test phase.
+2026.10.21-23:00:24.921[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.21-23:00:24.921[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.21-23:00:25.020[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.21-23:00:25.020[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.21-23:00:25.021[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#3
+2026.10.21-23:00:25.021[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:25.021[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:25.021[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:25.021[32m info [39m [caliper] [worker-message-handler] 	Worker#1 is starting Round#3
+2026.10.21-23:00:25.021[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:25.021[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:25.022[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:25.078[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:25.078[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:25.078[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:25.078[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:25.082[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:25.083[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:25.083[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:25.083[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:25.134[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:25.135[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:25.135[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:25.135[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.10.21-23:00:25.143[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:25.143[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:25.144[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:25.144[32m info [39m [caliper] [caliper-worker] 	Worker #1 starting workload loop
+ACCESS_ROUND round=3 worker=0 path=patient_unc_alpha sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:28.144[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:28.144[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-23:00:28.145[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#3
+ACCESS_ROUND round=3 worker=1 path=patient_unc_beta sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:28.151[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:28.151[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-23:00:28.152[32m info [39m [caliper] [worker-message-handler] 	Worker#1 finished Round#3
+2026.10.21-23:00:33.154[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.21-23:00:33.154[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.21-23:00:33.156[32m info [39m [caliper] [report-builder] 	
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name    | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-4 | 20   | 0    | 11.0            | 0.97            | 0.16            | 0.56            | 10.2             |
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.21-23:00:33.156[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.21-23:00:33.157[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 15.84     | 10.97     | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 17.54     | 2.95      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.21-23:00:33.157[32m info [39m [caliper] [round-orchestrator] 	Finished round 4 (burst-4) in 2.016 seconds
+2026.10.21-23:00:33.157[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.21-23:00:33.257[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.10.21-23:00:38.263[32m info [39m [caliper] [round-orchestrator] 	Started round 5 (burst-5)
+2026.10.21-23:00:38.264[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#4
+2026.10.21-23:00:38.265[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:38.265[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#1 for Round#4
+2026.10.21-23:00:38.265[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:38.265[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.265[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:38.265[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:38.265[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.328[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.328[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:38.328[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.328[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:38.328[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:38.328[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.328[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:38.329[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.387[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.387[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:38.387[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:38.387[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 4 is starting...
+2026.10.21-23:00:38.388[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 4 is completed
+2026.10.21-23:00:38.388[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#4
+2026.10.21-23:00:38.388[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.389[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:38.389[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:38.389[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 4 is starting...
+2026.10.21-23:00:38.392[32m info [39m [caliper] [caliper-worker] 	Info: worker 1 prepare test phase for round 4 is completed
+2026.10.21-23:00:38.392[32m info [39m [caliper] [worker-message-handler] 	Worker#1 prepared for Round#4
+2026.10.21-23:00:38.392[32m info [39m [caliper] [worker-orchestrator] 	2 workers prepared, progressing to test phase.
+2026.10.21-23:00:38.393[32m info [39m [caliper] [monitor-process] 	Registering node launch,manager(sum) within process monitor
+2026.10.21-23:00:38.393[32m info [39m [caliper] [monitor-process] 	Registering node launch,worker(avg) within process monitor
+2026.10.21-23:00:38.502[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.10.21-23:00:38.502[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.10.21-23:00:38.503[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#4
+2026.10.21-23:00:38.503[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:38.503[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:38.503[32m info [39m [caliper] [worker-message-handler] 	Worker#1 is starting Round#4
+2026.10.21-23:00:38.503[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.503[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org1
+2026.10.21-23:00:38.503[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drReyes
+2026.10.21-23:00:38.504[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.561[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.561[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:38.561[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:38.561[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.566[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drReyes to a Network Gateway
+2026.10.21-23:00:38.566[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drReyes
+2026.10.21-23:00:38.566[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for identity drSmith
+2026.10.21-23:00:38.566[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Connecting user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.620[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.620[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:38.620[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:38.621[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.10.21-23:00:38.624[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Successfully connected user with identity drSmith to a Network Gateway
+2026.10.21-23:00:38.625[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Generating contract map for user drSmith
+2026.10.21-23:00:38.625[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	Retrieving and persisting contract map for organization Org2
+2026.10.21-23:00:38.626[32m info [39m [caliper] [caliper-worker] 	Worker #1 starting workload loop
+ACCESS_ROUND round=4 worker=0 path=patient_unc_alpha sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:41.629[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:41.630[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-23:00:41.630[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#4
+ACCESS_ROUND round=4 worker=1 path=patient_unc_beta sent=10 committed=10 failed=0 approved=10 denied=0 unknown=0
+2026.10.21-23:00:41.634[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drReyes
+2026.10.21-23:00:41.634[32m info [39m [caliper] [connectors/v2/fabric-gateway] 	disconnecting gateway for user drSmith
+2026.10.21-23:00:41.635[32m info [39m [caliper] [worker-message-handler] 	Worker#1 finished Round#4
+2026.10.21-23:00:46.637[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.10.21-23:00:46.637[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.10.21-23:00:46.639[32m info [39m [caliper] [report-builder] 	
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name    | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-5 | 20   | 0    | 11.1            | 0.97            | 0.17            | 0.57            | 10.1             |
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.21-23:00:46.639[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.10.21-23:00:46.640[32m info [39m [caliper] [report-builder] 	
++--------------------------+-----------+-----------+-----------------+-----------------+
+| Name                     | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,manager(sum) | 14.14     | 11.46     | -               | -               |
+|--------------------------|-----------|-----------|-----------------|-----------------|
+| node launch,worker(avg)  | 16.81     | 4.00      | -               | -               |
++--------------------------+-----------+-----------+-----------------+-----------------+
+
+2026.10.21-23:00:46.640[32m info [39m [caliper] [round-orchestrator] 	Finished round 5 (burst-5) in 2.012 seconds
+2026.10.21-23:00:46.640[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.21-23:00:46.741[32m info [39m [caliper] [report-builder] 	### All test results ###
+2026.10.21-23:00:46.743[32m info [39m [caliper] [report-builder] 	
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name    | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-1 | 20   | 0    | 11.1            | 0.98            | 0.13            | 0.55            | 10.4             |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-2 | 20   | 0    | 11.1            | 0.96            | 0.15            | 0.56            | 10.2             |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-3 | 20   | 0    | 11.1            | 0.96            | 0.16            | 0.56            | 10.2             |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-4 | 20   | 0    | 11.0            | 0.97            | 0.16            | 0.56            | 10.2             |
+|---------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| burst-5 | 20   | 0    | 11.1            | 0.97            | 0.17            | 0.57            | 10.1             |
++---------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.10.21-23:00:46.751[32m info [39m [caliper] [report-builder] 	Generated report with path /home/shahrin/Calliper_test_ver_13_SSI/Hyperledger-Fabric/Last_benchmarking/Tier_2/concurrent-unconscious-access/initial/report.html
+2026.10.21-23:00:46.751[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.10.21-23:00:46.751[32m info [39m [caliper] [worker-orchestrator] 	Sending exit message to connected workers
+2026.10.21-23:00:46.751[32m info [39m [caliper] [round-orchestrator] 	Benchmark finished in 62.513 seconds. Total rounds: 5. Successful rounds: 5. Failed rounds: 0.
+2026.10.21-23:00:46.751[32m info [39m [caliper] [caliper-engine] 	Skipping end command due to benchmark flow conditioning
+2026.10.21-23:00:46.751[32m info [39m [caliper] [cli-launch-manager] 	Benchmark successfully finished
+2026.10.21-23:00:46.751[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is exiting
+2026.10.21-23:00:46.751[32m info [39m [caliper] [worker-message-handler] 	Worker#1 is exiting

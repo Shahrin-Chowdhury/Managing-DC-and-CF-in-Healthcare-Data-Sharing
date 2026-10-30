@@ -1,0 +1,15 @@
+ver_13 benchmark stage, single attempt, run by Last_benchmarking/run_stage.sh
+stage:    Tier_2/revocation-access-race/advance
+network:  Tier_2/revocation-access-race/networks/network-config.yaml
+node:     v18.19.1   caliper: 0.4.2 (updated_calliper_benchmarks)
+monitors: Caliper process monitor (monitors_block.yaml); network containers via docker stats (sut_containers.txt)
+workers:  number: 1
+config md5: 3d76da7e939df41c12bad27abc55a9ec
+channel height before run: "height":52688
+launched: 2026-10-22 01:58:32 IST
+ended:    2026-10-22 02:09:38 IST
+outcome:  COMPLETE: Total rounds: 11. Successful rounds: 11. Failed rounds: 0
+monitors: process monitor started
+network resources: docker_stats.csv 7975 rows; resource_per_round.csv 275 rows
+channel height after run: "height":52889
+word report: revocation-access-race_advance_results.docx

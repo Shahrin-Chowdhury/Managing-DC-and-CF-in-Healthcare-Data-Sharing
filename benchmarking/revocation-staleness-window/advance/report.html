@@ -1,0 +1,405 @@
+<!doctype html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+<script>
+    function plotChart(divId, chartData) {
+        // Convert from stringified html, to valid JSON
+        const chartDetails = JSON.parse(chartData.replace(/&quot;/g,'"'));
+        new Chart(document.getElementById(divId), {
+            type: chartDetails.type,
+            data: {
+                labels: chartDetails.labels,
+                datasets: chartDetails.datasets
+            },
+            options: {
+                legend: { display: chartDetails.legend },
+                title: {
+                    display: true,
+                    text: chartDetails.title
+                }
+            }
+        });
+    }
+</script>
+<html>
+<head>
+    <title>Hyperledger Caliper Report</title>
+    <meta charset="UTF-8"/>
+    <style type="text/css">
+        .left-column {
+            position: fixed;
+            width:20%;
+        }
+        .left-column ul {
+            display: block;
+            padding: 0;
+            list-style: none;
+            border-bottom: 1px solid #d9d9d9;
+            font-size: 14px;
+        }
+        .left-column h2{
+            font-size: 24px;
+            font-weight: 400;
+            margin-block-end: 0.5em;
+        }
+        .left-column h3{
+            font-size: 18px;
+            font-weight: 400;
+            margin-block-end: 0.5em;
+        }
+        .left-column li{
+            margin-left: 10px;
+            margin-bottom: 5px;
+            color: #5e6b73;
+        }
+        .right-column {
+            margin-left: 22%;
+            width:60%;
+        }
+        .right-column table {
+            font-size:11px;
+            color:#333333;
+            border-width: 1px;
+            border-color: #666666;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        .right-column h2{
+            font-weight: 400;
+        }
+        .right-column h3{
+            font-weight: 400;
+        }
+        .right-column h4 {
+            font-weight: 400;
+            margin-block-end: 0;
+        }
+        .right-column th {
+            border-width: 1px;
+            font-size: small;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #f2f2f2;
+        }
+        .right-column td {
+            border-width: 1px;
+            font-size: small;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #ffffff;
+            font-weight: 400;
+        }
+        .tag {
+            margin-bottom: 10px;
+            padding: 5px 10px;
+        }
+        pre {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #f2f2f2;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            -khtml-border-radius: 5px;
+            overflow:auto;
+            max-height:300px;
+            font-size:12px;
+        }
+        .charting {
+            display:flex;
+            flex-direction:row;
+            flex-wrap: wrap;
+            page-break-inside: auto;
+        }
+        .chart {
+            display:flex;
+            flex:1;
+            max-width: 50%;
+        }
+    </style>
+</head>
+<body style="font-family: IBM Plex Sans; font-weight: 200;">
+    <main>
+        <div class="left-column">
+            <img src="https://hyperledger.github.io/caliper/assets/img/hyperledger_caliper_logo_color.png" style="width:95%;" alt="">
+            <ul>
+                <h3>&nbspBasic information</h3>
+                <li>DLT: &nbsp<span style="font-weight: 500;">fabric</span></li>
+                <li>Name: &nbsp<span style="font-weight: 500;">revocation-staleness-window-advance</span></li>
+                <li>Description: &nbsp<span style="font-weight: 500;">Revocation staleness window. A patient whose Consent DID key is treated as stolen is revoked through the two-approval governance flow, while both DID lookups are read on each peer, to measure how long after the revocation commits the identity can still be resolved, and whether the stolen key can author a consent afterwards.
+</span></li>
+                <li>Benchmark Rounds: &nbsp<span style="font-weight: 500;">4</span></li>
+                <li><a href="#benchmarkInfo">Details</a></li>
+            </ul>
+            <ul>
+                <h3>&nbspBenchmark results</h3>
+                <li><a href="#benchmarksummary">Summary</a></li>
+                    <li><a href="#rsw-grace-unloaded">rsw-grace-unloaded</a></li>
+                    <li><a href="#rsw-henry-unloaded">rsw-henry-unloaded</a></li>
+                    <li><a href="#rsw-ivy-load20tps">rsw-ivy-load20tps</a></li>
+                    <li><a href="#rsw-kate-load20tps">rsw-kate-load20tps</a></li>
+            </ul>
+            <ul>
+                <h3>&nbspSystem under test</h3>
+                <li>Version: &nbsp<span style="font-weight: 500;">2.3.2</span></li>
+                <li>Size: &nbsp<span style="font-weight: 500;">2 Orgs</span></li>
+                <li>Orderer: &nbsp<span style="font-weight: 500;">Raft (multi-org, 3 nodes)</span></li>
+                <li>Distribution: &nbsp<span style="font-weight: 500;">Single Host</span></li>
+                <li>StateDB: &nbsp<span style="font-weight: 500;">CouchDB</span></li>
+                <li><a href="#sutdetails">Details</a></li>
+            </ul>
+        </div>
+
+        <div class="right-column">
+            <h1 style="padding-top: 3em; font-weight: 500;">Caliper report</h1>
+            <div style="border-bottom: 1px solid #d9d9d9; margin-bottom: 10px;" id="benchmarksummary">
+                <table style="min-width: 100%;">
+                    <h3>Summary of performance metrics</h3>
+                    <tr>
+                         <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                    </tr>
+
+                    <tr>
+                         <td>rsw-grace-unloaded</td> <td>149</td> <td>5</td> <td>1.2</td> <td>2.15</td> <td>0.00</td> <td>0.06</td> <td>1.2</td>
+                    </tr>
+                    <tr>
+                         <td>rsw-henry-unloaded</td> <td>149</td> <td>5</td> <td>1.2</td> <td>2.13</td> <td>0.00</td> <td>0.07</td> <td>1.2</td>
+                    </tr>
+                    <tr>
+                         <td>rsw-ivy-load20tps</td> <td>1196</td> <td>5</td> <td>20.0</td> <td>2.13</td> <td>0.00</td> <td>0.33</td> <td>19.3</td>
+                    </tr>
+                    <tr>
+                         <td>rsw-kate-load20tps</td> <td>1196</td> <td>5</td> <td>20.0</td> <td>2.15</td> <td>0.00</td> <td>0.33</td> <td>19.3</td>
+                    </tr>
+                </table>
+            </div>
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="rsw-grace-unloaded">
+                <h2>Benchmark round: rsw-grace-unloaded</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for rsw-grace-unloaded</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>rsw-grace-unloaded</td> <td>149</td> <td>5</td> <td>1.2</td> <td>2.15</td> <td>0.00</td> <td>0.06</td> <td>1.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for rsw-grace-unloaded</h3>
+                            <h4>Resource monitor: process</h4>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                <table>
+                                    <tr>
+                                         <th>Name</th> <th>CPU%(max)</th> <th>CPU%(avg)</th> <th>Memory(max) [B]</th> <th>Memory(avg) [B]</th>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,manager(sum)</td> <td>11.00</td> <td>7.23</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,worker(avg)</td> <td>48.18</td> <td>1.24</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                </table>
+                                </tr>
+                            </table>
+                            <div class="charting">
+                            </div>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="rsw-henry-unloaded">
+                <h2>Benchmark round: rsw-henry-unloaded</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for rsw-henry-unloaded</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>rsw-henry-unloaded</td> <td>149</td> <td>5</td> <td>1.2</td> <td>2.13</td> <td>0.00</td> <td>0.07</td> <td>1.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for rsw-henry-unloaded</h3>
+                            <h4>Resource monitor: process</h4>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                <table>
+                                    <tr>
+                                         <th>Name</th> <th>CPU%(max)</th> <th>CPU%(avg)</th> <th>Memory(max) [B]</th> <th>Memory(avg) [B]</th>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,manager(sum)</td> <td>12.00</td> <td>7.27</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,worker(avg)</td> <td>48.15</td> <td>1.15</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                </table>
+                                </tr>
+                            </table>
+                            <div class="charting">
+                            </div>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="rsw-ivy-load20tps">
+                <h2>Benchmark round: rsw-ivy-load20tps</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 20
+</pre>
+                        <h3>Performance metrics for rsw-ivy-load20tps</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>rsw-ivy-load20tps</td> <td>1196</td> <td>5</td> <td>20.0</td> <td>2.13</td> <td>0.00</td> <td>0.33</td> <td>19.3</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for rsw-ivy-load20tps</h3>
+                            <h4>Resource monitor: process</h4>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                <table>
+                                    <tr>
+                                         <th>Name</th> <th>CPU%(max)</th> <th>CPU%(avg)</th> <th>Memory(max) [B]</th> <th>Memory(avg) [B]</th>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,manager(sum)</td> <td>13.00</td> <td>8.48</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,worker(avg)</td> <td>59.29</td> <td>18.50</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                </table>
+                                </tr>
+                            </table>
+                            <div class="charting">
+                            </div>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="rsw-kate-load20tps">
+                <h2>Benchmark round: rsw-kate-load20tps</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 20
+</pre>
+                        <h3>Performance metrics for rsw-kate-load20tps</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>rsw-kate-load20tps</td> <td>1196</td> <td>5</td> <td>20.0</td> <td>2.15</td> <td>0.00</td> <td>0.33</td> <td>19.3</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for rsw-kate-load20tps</h3>
+                            <h4>Resource monitor: process</h4>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                <table>
+                                    <tr>
+                                         <th>Name</th> <th>CPU%(max)</th> <th>CPU%(avg)</th> <th>Memory(max) [B]</th> <th>Memory(avg) [B]</th>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,manager(sum)</td> <td>14.85</td> <td>9.63</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                    <tr>
+                                         <td>node launch,worker(avg)</td> <td>76.99</td> <td>18.29</td> <td>-</td> <td>-</td>
+                                    </tr>
+                                </table>
+                                </tr>
+                            </table>
+                            <div class="charting">
+                            </div>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;">
+                <h2>Test Environment</h2>
+                <h3>benchmark config</h3>
+                <pre id="benchmarkInfo" style="overflow: visible;white-space: pre-wrap;max-height:100%;">name: revocation-staleness-window-advance
+description: &gt;
+  Revocation staleness window. A patient whose Consent DID key is treated as
+  stolen is revoked through the two-approval governance flow, while both DID
+  lookups are read on each peer, to measure how long after the revocation
+  commits the identity can still be resolved, and whether the stolen key can
+  author a consent afterwards.
+workers:
+  number: 1
+rounds:
+  - label: rsw-grace-unloaded
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: Tier_2&#x2F;revocation-staleness-window&#x2F;workloads&#x2F;rswTrial.js
+      arguments:
+        patient: patient_grace
+        invoker: patientGrace
+        consentWallet: patient_grace_consent
+        background: read
+  - label: rsw-henry-unloaded
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: Tier_2&#x2F;revocation-staleness-window&#x2F;workloads&#x2F;rswTrial.js
+      arguments:
+        patient: patient_henry
+        invoker: patientHenry
+        consentWallet: patient_henry_consent
+        background: read
+  - label: rsw-ivy-load20tps
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 20
+    workload:
+      module: Tier_2&#x2F;revocation-staleness-window&#x2F;workloads&#x2F;rswTrial.js
+      arguments:
+        patient: patient_ivy
+        invoker: patientIvy
+        consentWallet: patient_ivy_consent
+        background: access
+  - label: rsw-kate-load20tps
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 20
+    workload:
+      module: Tier_2&#x2F;revocation-staleness-window&#x2F;workloads&#x2F;rswTrial.js
+      arguments:
+        patient: patient_kate
+        invoker: patientKate
+        consentWallet: patient_kate_consent
+        background: access
+</pre>
+                <h3>SUT</h3>
+                <pre id="sutdetails">not provided</pre>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

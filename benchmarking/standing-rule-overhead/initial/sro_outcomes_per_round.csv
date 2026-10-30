@@ -1,0 +1,5 @@
+round,label,arm,workers,sent,committed,failed,allow,auto_approved,blocked_cooldown,blacklisted,mandatory_bypass,created,unknown,mvcc,phantom,endorsement,timeout,other
+1,reference-2tps,reference,2,60,60,0,0,0,0,0,0,60,0,0,0,0,0,0
+2,allow-2tps,allow,2,60,60,0,60,0,0,0,0,0,0,0,0,0,0,0
+3,blocked-2tps,blocked,2,60,60,0,0,0,60,0,0,0,0,0,0,0,0,0
+4,auto-0.5tps,auto,2,14,14,0,0,14,0,0,0,0,0,0,0,0,0,0

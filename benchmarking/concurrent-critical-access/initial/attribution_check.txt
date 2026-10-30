@@ -1,0 +1,9 @@
+attribution check, 2026-10-21 22:30:04, read-only
+stage window 1792617923 to 1792618003, requestID prefix req-cmcac-
+patient_crita_twoscenario: 50 decisions, 0 mismatches
+  reason='critical emergency access' overrideUsed=True lawfulBasis=vital_interests: 50
+patient_critb_twoscenario: 50 decisions, 0 mismatches
+  reason='critical emergency access' overrideUsed=True lawfulBasis=vital_interests: 50
+patient_crita_twoscenario: workload counted 50 committed, ledger holds 50
+patient_critb_twoscenario: workload counted 50 committed, ledger holds 50
+RESULT: PASS (0 problems)

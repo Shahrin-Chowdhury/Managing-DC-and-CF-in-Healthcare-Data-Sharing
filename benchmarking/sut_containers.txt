@@ -1,0 +1,33 @@
+# System-under-test containers sampled by run_stage.sh with docker stats, one name per line.
+# Replaces Caliper's docker monitor, which fails on this install (see monitors_block.yaml).
+# Update if anything is redeployed or a test chaincode is added. Taken from docker ps on 2026-10-20.
+peer0.org1.example.com-ssi
+peer0.org2.example.com-ssi
+peer1.org1.example.com-ssi
+peer1.org2.example.com-ssi
+orderer.example.com-ssi
+orderer2.example.com-ssi
+orderer3.example.com-ssi
+couchdb0-ssi
+couchdb1-ssi
+couchdb2-ssi
+couchdb3-ssi
+dev-peer0.org1.example.com-account_recovery_bench-3-20a57de7015ad218e35ba95a0fe6606bcada2f47515516b4684aa5cb39110666
+dev-peer0.org1.example.com-clinical_endorsement_bench-3-650c3b88ed8cafca51b97fcc1335387493dc0dd2df835fb3a45649fcdaf212eb
+dev-peer0.org1.example.com-consent_bench-4-6c518eba40f1f276cf8af7c118998d8428bb321d750da1500038c035ce4ec4b5
+dev-peer0.org1.example.com-data_access_bench-4-953a775a7550e61526a728ebfe729aad99ffa84e5abc0e1054510acc7ed97e78
+dev-peer0.org1.example.com-emergency_governance_bench-4-c58e0cf5268eed640b6629b36f67a0841a2aaadebb93dd60024c559258840cb2
+dev-peer0.org1.example.com-patient_id_bench-3-4aeed3c60e922caa59cb1e917045c511c28a9da7ee7d476dd4aeefc48f0dc8e0
+dev-peer0.org1.example.com-registration_bench-3-884b9946d7aa383a69cde67c993c31e3fff95a81f20778762da5099ef799ffbc
+dev-peer0.org2.example.com-account_recovery_bench-3-20a57de7015ad218e35ba95a0fe6606bcada2f47515516b4684aa5cb39110666
+dev-peer0.org2.example.com-clinical_endorsement_bench-3-650c3b88ed8cafca51b97fcc1335387493dc0dd2df835fb3a45649fcdaf212eb
+dev-peer0.org2.example.com-consent_bench-4-6c518eba40f1f276cf8af7c118998d8428bb321d750da1500038c035ce4ec4b5
+dev-peer0.org2.example.com-data_access_bench-4-953a775a7550e61526a728ebfe729aad99ffa84e5abc0e1054510acc7ed97e78
+dev-peer0.org2.example.com-emergency_governance_bench-4-c58e0cf5268eed640b6629b36f67a0841a2aaadebb93dd60024c559258840cb2
+dev-peer0.org2.example.com-patient_id_bench-3-4aeed3c60e922caa59cb1e917045c511c28a9da7ee7d476dd4aeefc48f0dc8e0
+dev-peer0.org2.example.com-registration_bench-3-884b9946d7aa383a69cde67c993c31e3fff95a81f20778762da5099ef799ffbc
+# Added 2026-10-27: Tier 1B row 1.5 test chaincodes (patient_id_nodid, consent_nossi), sequence 1.
+dev-peer0.org1.example.com-consent_nossi_1-nossi-8f7c0c2420cb7948dda36e3d29bae5f815b579031d34b2796e39b12a6288d6a8
+dev-peer0.org1.example.com-patient_id_nodid_1-nossi-209473b5df95ee26ee7c262b875c6996cf3ffb7475e461fffc6c894b96f924eb
+dev-peer0.org2.example.com-consent_nossi_1-nossi-8f7c0c2420cb7948dda36e3d29bae5f815b579031d34b2796e39b12a6288d6a8
+dev-peer0.org2.example.com-patient_id_nodid_1-nossi-209473b5df95ee26ee7c262b875c6996cf3ffb7475e461fffc6c894b96f924eb

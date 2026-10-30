@@ -1,0 +1,22 @@
+{
+  "name": "updated-calliper-benchmarks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Caliper 0.4.2 benchmark scenarios: SSI/DID verification overhead and multi-sig governance overhead, for the healthcare-consent chaincode framework.",
+  "engines": {
+    "node": ">=18 <19",
+    "npm": ">=6.9"
+  },
+  "scripts": {
+    "ssi-overhead": "./ssi-did-overhead/run.sh",
+    "multisig-overhead": "./multisig-governance-overhead/run.sh"
+  },
+  "dependencies": {
+    "@hyperledger/caliper-core": "^0.4.2",
+    "fabric-ca-client": "^2.2.3",
+    "fabric-network": "^2.2.3"
+  },
+  "devDependencies": {
+    "@hyperledger/caliper-cli": "0.4.2"
+  }
+}

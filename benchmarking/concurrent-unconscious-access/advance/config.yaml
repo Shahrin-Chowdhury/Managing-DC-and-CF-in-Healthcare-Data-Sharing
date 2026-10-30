@@ -1,0 +1,73 @@
+# CMUAC-1, concurrent unconscious emergency access across two unrelated
+# patients. See ../SCENARIO_DESCRIPTION.md.
+#
+# 2 workers, each bound by its index to one patient and its own specialist,
+# endorsement and approved emergency decision:
+#   worker 0  patient_unc_alpha  dr_reyes  endorsement_cmuac1_alpha  req_cmuac1_alpha
+#   worker 1  patient_unc_beta   dr_smith  endorsement_cmuac1_beta   req_cmuac1_beta
+# Both patients EMERGENCY_UNCONSCIOUS (setup/setup_cmuac.sh, run just before
+# the initial stage; the decisions expire 71 hours after setup). Every call is
+# data_access.RequestAccess on the two-gate branch. Caliper splits each
+# round's txNumber and rate evenly over the two workers, so the two patients
+# always run at the same time and at the same rate.
+# One call per transaction, no client-side retry. The workload reads the
+# returned value and prints one ACCESS_ROUND line per worker per round with
+# the approved and denied counts (workloads/concurrentUnconsciousAccess.js).
+#
+# ADVANCE: warmup (60 tx at 3 TPS), then 10, 20, 30 and 40 TPS combined
+# (5, 10, 15 and 20 TPS per patient), txNumber = 30 x the rate (5 rounds,
+# 3,060 tx). The same ladder as concurrent-critical-access advance (2.4 B), so
+# the two branches can be set side by side.
+
+test:
+  name: concurrent-unconscious-access-advance
+  description: >
+    Concurrent unconscious emergency access. Two unrelated EMERGENCY_UNCONSCIOUS
+    patients, each with their own specialist, clinical endorsement and approved
+    emergency decision, are accessed through the two-gate branch of
+    data_access.RequestAccess at the same time, to check that neither
+    patient's access interferes with the other's.
+  workers:
+    number: 2
+  rounds:
+    - label: warmup
+      txNumber: 60
+      rateControl: { type: fixed-rate, opts: { tps: 3 } }
+      workload:
+        module: Tier_2/concurrent-unconscious-access/workloads/concurrentUnconsciousAccess.js
+    - label: two-patients-10tps
+      txNumber: 300
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/concurrent-unconscious-access/workloads/concurrentUnconsciousAccess.js
+    - label: two-patients-20tps
+      txNumber: 600
+      rateControl: { type: fixed-rate, opts: { tps: 20 } }
+      workload:
+        module: Tier_2/concurrent-unconscious-access/workloads/concurrentUnconsciousAccess.js
+    - label: two-patients-30tps
+      txNumber: 900
+      rateControl: { type: fixed-rate, opts: { tps: 30 } }
+      workload:
+        module: Tier_2/concurrent-unconscious-access/workloads/concurrentUnconsciousAccess.js
+    - label: two-patients-40tps
+      txNumber: 1200
+      rateControl: { type: fixed-rate, opts: { tps: 40 } }
+      workload:
+        module: Tier_2/concurrent-unconscious-access/workloads/concurrentUnconsciousAccess.js
+
+# Resource monitors, copied verbatim from Last_benchmarking/monitors_block.yaml
+# (master copy, with the reasoning behind every value). Process monitor only:
+# network container CPU and memory are sampled by run_stage.sh with docker
+# stats, because Caliper's docker monitor fails on this install.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]
