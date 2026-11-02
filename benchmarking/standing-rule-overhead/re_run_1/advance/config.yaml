@@ -1,0 +1,113 @@
+# Row 2.7, standing-rule overhead. See ../SCENARIO_DESCRIPTION.md.
+#
+# 2 workers. Four arms, each on its own pool of (patient, requester) pairs:
+#   allow      RequestConsentWithFatigueCheck, patient_dan and patient_carol x
+#              bench_req_01..15, a fresh purpose each time -> ALLOW
+#   blocked    the same call, patient_eve x bench_req_16..30, a request
+#              already made in setup -> BLOCKED_COOLDOWN
+#   auto       the same call, patient_bob and patient_jack, one ACTIVE
+#              standing rule each, x bench_req_31..40 -> AUTO_APPROVED
+#   reference  CreateConsent by patient_alice x bench_req_01..10, no
+#              fatigue logic
+# Each worker cycles through its own share of the arm's pairs. One call per
+# transaction, no client-side retry. The workload reads the returned tier and
+# prints one SRO_ROUND line per worker per round (workloads/_sroWorkload.js).
+# Setup: setup/setup_sro.sh, run once before the initial stage.
+#
+# ADVANCE: warmup (30 reference tx at 1 TPS), then reference and allow at 2,
+# 5 and 10 TPS and blocked at 2 and 5 TPS (each pool keeps a pair's reuse at
+# least 3 s apart at those rates), then auto at 0.5, 1, 2 and 3 TPS, where two
+# approvals for the same patient in one block are expected to conflict.
+# txNumber = 30 x the rate. 13 rounds, 1,455 tx.
+
+test:
+  name: standing-rule-overhead-advance
+  description: >
+    Standing-rule overhead under load. The consent-fatigue mitigation measured
+    by outcome (a request that goes through, a standing-rule auto-approval and
+    a blocked duplicate) at matched offered rates, against consent creation
+    with no fatigue logic.
+  workers:
+    number: 2
+  rounds:
+    - label: warmup
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 1 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroReference.js
+    - label: reference-2tps
+      txNumber: 60
+      rateControl: { type: fixed-rate, opts: { tps: 2 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroReference.js
+    - label: allow-2tps
+      txNumber: 60
+      rateControl: { type: fixed-rate, opts: { tps: 2 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroAllow.js
+    - label: blocked-2tps
+      txNumber: 60
+      rateControl: { type: fixed-rate, opts: { tps: 2 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroBlocked.js
+    - label: reference-5tps
+      txNumber: 150
+      rateControl: { type: fixed-rate, opts: { tps: 5 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroReference.js
+    - label: allow-5tps
+      txNumber: 150
+      rateControl: { type: fixed-rate, opts: { tps: 5 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroAllow.js
+    - label: blocked-5tps
+      txNumber: 150
+      rateControl: { type: fixed-rate, opts: { tps: 5 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroBlocked.js
+    - label: reference-10tps
+      txNumber: 300
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroReference.js
+    - label: allow-10tps
+      txNumber: 300
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroAllow.js
+    - label: auto-0.5tps
+      txNumber: 15
+      rateControl: { type: fixed-rate, opts: { tps: 0.5 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroAuto.js
+    - label: auto-1tps
+      txNumber: 30
+      rateControl: { type: fixed-rate, opts: { tps: 1 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroAuto.js
+    - label: auto-2tps
+      txNumber: 60
+      rateControl: { type: fixed-rate, opts: { tps: 2 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroAuto.js
+    - label: auto-3tps
+      txNumber: 90
+      rateControl: { type: fixed-rate, opts: { tps: 3 } }
+      workload:
+        module: Tier_2/standing-rule-overhead/workloads/sroAuto.js
+
+# Resource monitors, copied verbatim from Last_benchmarking/monitors_block.yaml
+# (master copy, with the reasoning behind every value). Process monitor only:
+# network container CPU and memory are sampled by run_stage.sh with docker
+# stats, because Caliper's docker monitor fails on this install.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]

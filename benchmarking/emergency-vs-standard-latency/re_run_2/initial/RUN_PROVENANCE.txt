@@ -1,0 +1,15 @@
+ver_13 benchmark stage, single attempt, run by Last_benchmarking/run_stage.sh
+stage:    Tier_2/emergency-vs-standard-latency/re_run_2/initial
+network:  Tier_2/emergency-vs-standard-latency/re_run_2/networks/network-config.yaml
+node:     v18.19.1   caliper: 0.4.2 (Last_benchmarking/node_modules)
+monitors: Caliper process monitor (monitors_block.yaml); network containers via docker stats (sut_containers.txt)
+workers:  number: 1
+config md5: a89496f623bb210f60c63e8771716515
+channel height before run: "height":198521
+launched: 2026-11-01 00:51:20 GMT
+ended:    2026-11-01 00:52:55 GMT
+outcome:  COMPLETE: Total rounds: 2. Successful rounds: 2. Failed rounds: 0
+monitors: process monitor started
+network resources: docker_stats.csv 1247 rows; resource_per_round.csv 58 rows
+channel height after run: "height":198551
+word report: re_run_2_initial_results.docx

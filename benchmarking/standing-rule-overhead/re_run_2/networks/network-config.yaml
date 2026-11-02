@@ -1,0 +1,120 @@
+# Row 2.7 network config (standing-rule-overhead), built 22 October 2026 from
+# ../revocation-access-race/networks/network-config.yaml. Changes: the two
+# identities below, consent as the only contract, and its own credential-store
+# paths (/tmp/hfc-*-standing-rule-overhead).
+#
+# Paths are relative to the Caliper workspace, Last_benchmarking/.
+#   researcherUni1 -> researcher_uni1@org2  every RequestConsentWithFatigueCheck
+#   patientAlice   -> patient_alice@org1    reference arm (CreateConsent)
+# Keystore files were matched to each cert.pem by public key (researcher_uni1
+# on 21 October 2026; patient_alice as in ../../ssi-cost-under-load). Keystore
+# names change on re-enrolment, so re-check them after any network
+# re-bootstrap.
+name: HealthChain-Standing-Rule-Overhead
+version: "1.0"
+mutual-tls: false
+
+caliper:
+  blockchain: fabric
+
+info:
+  Version: 2.3.2
+  Size: 2 Orgs (one invoker per org)
+  Orderer: Raft (multi-org, 3 nodes)
+  Distribution: Single Host
+  StateDB: CouchDB
+
+clients:
+  researcherUni1:
+    client:
+      organization: Org2
+      credentialStore:
+        path: /tmp/hfc-kvs-standing-rule-overhead
+        cryptoStore:
+          path: /tmp/hfc-cvs-standing-rule-overhead
+      clientPrivateKey:
+        path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/users/researcher_uni1@org2.example.com/msp/keystore/8d031dd3fc567fad8fec83e6b2e773a36946bbcbdeced585ed9827fa09522a89_sk
+      clientSignedCert:
+        path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/users/researcher_uni1@org2.example.com/msp/signcerts/cert.pem
+
+  patientAlice:
+    client:
+      organization: Org1
+      credentialStore:
+        path: /tmp/hfc-kvs-standing-rule-overhead
+        cryptoStore:
+          path: /tmp/hfc-cvs-standing-rule-overhead
+      clientPrivateKey:
+        path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/patient_alice@org1.example.com/msp/keystore/cde821ea65523a971e76b31e47d4e1650b9db30b065a42492f6d6dc208f27238_sk
+      clientSignedCert:
+        path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/patient_alice@org1.example.com/msp/signcerts/cert.pem
+
+channels:
+  mychannel:
+    created: true
+    orderers:
+      - orderer.example.com
+    peers:
+      peer0.org1.example.com:
+        eventSource: true
+      peer0.org2.example.com:
+        eventSource: true
+    contracts:
+      - id: consent
+        version: "1"
+        language: golang
+
+organizations:
+  Org1:
+    mspid: Org1MSP
+    peers:
+      - peer0.org1.example.com
+    adminPrivateKey:
+      path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/keystore/2bc9438bea18e235dd124a30a850ddcc65c5dbe5a7e84d6e68e48194994d960f_sk
+    signedCert:
+      path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/cert.pem
+  Org2:
+    mspid: Org2MSP
+    peers:
+      - peer0.org2.example.com
+    adminPrivateKey:
+      path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/keystore/f34288e350c847a1924e46263e58b19af0d02bdf1d06e6d45fa218abc2d11316_sk
+    signedCert:
+      path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/signcerts/cert.pem
+
+# request-timeout (milliseconds) added 19 October 2026. The legacy v2 gateway
+# connector hands this whole file to fabric-network as the connection profile
+# (connector-versions/v2/fabric-gateway.js:369, gateway.connect(getNetworkObject())),
+# and fabric-network copies each endpoint's grpcOptions and maps request-timeout
+# to requestTimeout (impl/ccp/networkconfig.js:162). So this is the per-endpoint
+# default deadline for any gRPC call that does not carry its own. Calls that do
+# carry one are unaffected: endorsement uses endorseTimeout, 30 s by SDK default
+# (gateway.js:231), and the orderer broadcast and the commit event wait both use
+# commitTimeout, 45 s from all_benchmarking/caliper.yaml.
+orderers:
+  orderer.example.com:
+    url: grpcs://localhost:17050
+    grpcOptions:
+      ssl-target-name-override: orderer.example.com
+      request-timeout: 30000
+    tlsCACerts:
+      path: ../orderer/crypto-config-ca/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem
+
+peers:
+  peer0.org1.example.com:
+    url: grpcs://localhost:17051
+    grpcOptions:
+      ssl-target-name-override: peer0.org1.example.com
+      grpc.keepalive_time_ms: 600000
+      request-timeout: 30000
+    tlsCACerts:
+      path: ../org1/crypto-config-ca/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt
+
+  peer0.org2.example.com:
+    url: grpcs://localhost:19051
+    grpcOptions:
+      ssl-target-name-override: peer0.org2.example.com
+      grpc.keepalive_time_ms: 600000
+      request-timeout: 30000
+    tlsCACerts:
+      path: ../org2/crypto-config-ca/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt

@@ -1,0 +1,6 @@
+simulated checks before re_run_2 (queries, not committed), 2026-11-01 00:51:11 GMT
+uses consent_bench_epsl_standard_r1, created for re_run_1 (see ../re_run_1/setup_new_consent.log)
+standard RequestAccess: true
+emergency RequestAccess: true
+health bench_epsl_critical_patient: CRITICAL
+health patient_alice: NORMAL

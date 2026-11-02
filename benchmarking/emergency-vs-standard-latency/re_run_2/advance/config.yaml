@@ -1,0 +1,94 @@
+# EPSL-1, emergency path versus standard path latency. See ../SCENARIO_DESCRIPTION.md.
+#
+# Paths, both data_access.RequestAccess, no session:
+#   standard   researcher_uni1 for patient_alice (NORMAL), consent branch,
+#              consent consent_bench_epsl_standard
+#   emergency  dr_jones for bench_epsl_critical_patient (CRITICAL),
+#              break-glass branch, plus NotifyCriticalAccess
+# Both objects come from setup/setup_epsl.sh, run once before this stage.
+# One call per transaction, no client-side retry. The workload reads the
+# returned value and prints one EPSL_ROUND line per worker per round with the
+# approved and denied counts (workloads/_epslWorkload.js), because a refused
+# access commits and Caliper counts it as a success.
+# Round control: txNumber = 30 x the offered rate.
+#
+# ADVANCE: 2 workers. Warmup (60 standard tx at 3 TPS), then 10, 20, 30 and
+# 40 TPS with both paths back to back at each rate (9 rounds, 6,060 tx).
+# consent-capacity advance found ledger writes clean to 20 TPS and a plateau
+# of about 22 to 24 TPS achieved from 30 TPS offered, so 10 is below that
+# knee, 20 is at it, and 30 and 40 are past it. The path order alternates
+# between rates (standard first at 10 and 30, emergency first at 20 and 40),
+# because in ssi-cost-under-load the path that always ran last could not be
+# separated from queueing carried over from the round before it.
+
+test:
+  name: emergency-vs-standard-latency-advance
+  description: >
+    Emergency path versus standard path latency. Both data_access.RequestAccess
+    branches, the consent branch for a NORMAL patient and the break-glass branch
+    for a CRITICAL patient, run at matched offered rates, with approved and
+    denied decisions counted inside the workload.
+  workers:
+    number: 2
+  rounds:
+    - label: warmup
+      txNumber: 60
+      rateControl: { type: fixed-rate, opts: { tps: 3 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessStandard.js
+    - label: standard-10tps
+      txNumber: 300
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessStandard.js
+    - label: emergency-10tps
+      txNumber: 300
+      rateControl: { type: fixed-rate, opts: { tps: 10 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessEmergency.js
+    - label: emergency-20tps
+      txNumber: 600
+      rateControl: { type: fixed-rate, opts: { tps: 20 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessEmergency.js
+    - label: standard-20tps
+      txNumber: 600
+      rateControl: { type: fixed-rate, opts: { tps: 20 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessStandard.js
+    - label: standard-30tps
+      txNumber: 900
+      rateControl: { type: fixed-rate, opts: { tps: 30 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessStandard.js
+    - label: emergency-30tps
+      txNumber: 900
+      rateControl: { type: fixed-rate, opts: { tps: 30 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessEmergency.js
+    - label: emergency-40tps
+      txNumber: 1200
+      rateControl: { type: fixed-rate, opts: { tps: 40 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessEmergency.js
+    - label: standard-40tps
+      txNumber: 1200
+      rateControl: { type: fixed-rate, opts: { tps: 40 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessStandard.js
+
+# Resource monitors, copied verbatim from Last_benchmarking/monitors_block.yaml
+# (master copy, with the reasoning behind every value). Process monitor only:
+# network container CPU and memory are sampled by run_stage.sh with docker
+# stats, because Caliper's docker monitor fails on this install.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]

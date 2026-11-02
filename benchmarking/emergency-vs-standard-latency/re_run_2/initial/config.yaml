@@ -1,0 +1,52 @@
+# EPSL-1, emergency path versus standard path latency. See ../SCENARIO_DESCRIPTION.md.
+#
+# Paths, both data_access.RequestAccess, no session:
+#   standard   researcher_uni1 for patient_alice (NORMAL), consent branch,
+#              consent consent_bench_epsl_standard
+#   emergency  dr_jones for bench_epsl_critical_patient (CRITICAL),
+#              break-glass branch, plus NotifyCriticalAccess
+# Both objects come from setup/setup_epsl.sh, run once before this stage.
+# One call per transaction, no client-side retry. The workload reads the
+# returned value and prints one EPSL_ROUND line per worker per round with the
+# approved and denied counts (workloads/_epslWorkload.js), because a refused
+# access commits and Caliper counts it as a success.
+# Round control: txNumber = 30 x the offered rate.
+#
+# INITIAL: smoke check, 1 worker, both paths at 5 TPS (150 tx each).
+
+test:
+  name: emergency-vs-standard-latency-initial
+  description: >
+    Emergency path versus standard path latency. Both data_access.RequestAccess
+    branches, the consent branch for a NORMAL patient and the break-glass branch
+    for a CRITICAL patient, run at matched offered rates, with approved and
+    denied decisions counted inside the workload.
+  workers:
+    number: 1
+  rounds:
+    - label: standard-5tps
+      txNumber: 150
+      rateControl: { type: fixed-rate, opts: { tps: 5 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessStandard.js
+    - label: emergency-5tps
+      txNumber: 150
+      rateControl: { type: fixed-rate, opts: { tps: 5 } }
+      workload:
+        module: Tier_2/emergency-vs-standard-latency/re_run_2/workloads/requestAccessEmergency.js
+
+# Resource monitors, copied verbatim from Last_benchmarking/monitors_block.yaml
+# (master copy, with the reasoning behind every value). Process monitor only:
+# network container CPU and memory are sampled by run_stage.sh with docker
+# stats, because Caliper's docker monitor fails on this install.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: 'node', arguments: 'launch,manager', multiOutput: 'sum' }
+          - { command: 'node', arguments: 'launch,worker', multiOutput: 'avg' }
+      charting:
+        bar:
+          metrics: [all]

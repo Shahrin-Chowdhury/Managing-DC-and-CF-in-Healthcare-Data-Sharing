@@ -12,9 +12,14 @@ The chaincodes are in `chaincodes/`. Each one has its `vendor/` folder, so it bu
 - `outcome-tier-coverage` for Section V-B
 - `emergency-vs-standard-latency` for Section V-C
 - `revocation-access-race` for Section V-D
-- `concurrent-unconscious-access`, `concurrent-critical-access` and `revocation-staleness-window` for the trust validation in Section V-E
+- `concurrent-unconscious-access`, `concurrent-critical-access` and `revocation-staleness-window` for the policy-conformance checks in Section V-F
 
-Most experiments have an `initial` and an `advance` stage. `outcome-tier-coverage` is a functional test with a single `functional` folder.
+Most experiments have an `initial` and an `advance` stage. `outcome-tier-coverage` is a functional test with a single `functional` folder. `standing-rule-overhead` and `emergency-vs-standard-latency` also have `re_run_1` and `re_run_2`, the second and third runs reported in the paper. Each holds its own network config, and those of `emergency-vs-standard-latency` also hold their workloads. They run with `./run_stage.sh Tier_2/<experiment>/re_run_1/advance`.
+
+Two folders sit outside the Caliper workspace:
+
+- `fatigue_simulation/` is the off-ledger simulation of Algorithms 1 and 2 for Section V-E. It needs only Python 3 and matplotlib.
+- `ledger_audit/` is the read-only request audit for Section V-F. Its README explains the local path to change before running it.
 
 ## Before you start
 
@@ -99,7 +104,7 @@ Each stage is then run on its own:
     ./run_stage.sh Tier_2/<experiment>/initial
     ./run_stage.sh Tier_2/<experiment>/advance
 
-We ran every stage once, without retries. The script writes the Caliper report, the log, a short provenance file and the docker stats into the stage folder, followed by the per-round CSV files. It will not run in a folder that already has a `report.html`, which is how we kept our original results from being overwritten. To repeat a stage, copy its `config.yaml` into a new folder next to the original, named `initial_2` or `advance_2`, and run `./run_stage.sh Tier_2/<experiment>/initial_2`. The script finds the experiment from that folder name, so other names will not work.
+We ran every stage once, without retries. The script writes the Caliper report, the log, a short provenance file and the docker stats into the stage folder, followed by the per-round CSV files. It will not run in a folder that already has a `report.html`, which is how we kept our original results from being overwritten. To repeat a stage, copy its `config.yaml` into a new folder next to the original, named `initial_2` or `advance_2`, and run `./run_stage.sh Tier_2/<experiment>/initial_2`. The script finds the experiment from that folder name, so the folder name must end in `initial`, `advance`, `initial_N` or `advance_N`.
 
 For the trust validation we read every decision back from the ledger after the runs. The scripts for this are in `tools/`: `race_ground_truth.py` for the revocation race, `rsw_ground_truth.py` for the staleness test, `tier_ground_truth.py` for the outcome test and `check_access_attribution.py` for the two concurrent access experiments. Our outputs are in the stage folders: `race_trials.csv` and `race_summary.csv` for the revocation race, `rsw_trials.csv` for the staleness test, `ledger_check.txt` and `ledger_check.csv` for the outcome test, and `attribution_check.txt` for the two concurrent access experiments.
 

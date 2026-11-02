@@ -1,0 +1,26 @@
+Off-ledger request audit (read-only: peer queries and qscc only)
+
+patient_dan: 839 request history rows, governance record absent, 0 emergency decisions, 0 sessions
+patient_crita_twoscenario: 1 request history rows, governance record present, 0 emergency decisions, 0 sessions
+
+history rows audited: 840
+transactions not found: 0
+check 1, requester named is not the submitter: 840
+  by submitter -> named requester (top 10):
+    researcher_uni1 -> bench_req_01: 61
+    researcher_uni1 -> bench_req_05: 58
+    researcher_uni1 -> bench_req_02: 57
+    researcher_uni1 -> bench_req_03: 57
+    researcher_uni1 -> bench_req_04: 56
+    researcher_uni1 -> bench_req_06: 56
+    researcher_uni1 -> bench_req_07: 55
+    researcher_uni1 -> bench_req_08: 55
+    researcher_uni1 -> bench_req_09: 55
+    researcher_uni1 -> bench_req_10: 55
+
+check 2, bypasses on a declared vital-interests or legal-obligation basis: 3
+  corroborated by a recorded emergency: 0
+  uncorroborated (patient NORMAL, no emergency decision or session within 24 h): 3
+  not determinable from current state: 0
+
+flagged rows: audit_flags.csv

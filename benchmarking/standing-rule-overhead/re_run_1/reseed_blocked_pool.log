@@ -1,0 +1,38 @@
+re_run_1 blocked-pool re-seed (setup_sro.sh step 4 only), started 2026-10-31 23:04:58 GMT
+reason: the 22 Oct seed is older than the 7-day cooldown, so simulated blocked requests returned ALLOW
+== seed patient_eve x bench_req_16: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_17: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_18: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_19: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_20: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_21: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_22: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_23: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_24: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_25: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_26: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_27: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_28: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_29: VALID payload:"ALLOW"
+== seed patient_eve x bench_req_30: VALID payload:"ALLOW"
+seeded 15 of 15
+simulated checks after re-seed (queries, not committed), 2026-10-31 23:06:04 GMT
+blocked eve x bench_req_16: BLOCKED_COOLDOWN
+blocked eve x bench_req_17: BLOCKED_COOLDOWN
+blocked eve x bench_req_18: BLOCKED_COOLDOWN
+blocked eve x bench_req_19: BLOCKED_COOLDOWN
+blocked eve x bench_req_20: BLOCKED_COOLDOWN
+blocked eve x bench_req_21: BLOCKED_COOLDOWN
+blocked eve x bench_req_22: BLOCKED_COOLDOWN
+blocked eve x bench_req_23: BLOCKED_COOLDOWN
+blocked eve x bench_req_24: BLOCKED_COOLDOWN
+blocked eve x bench_req_25: BLOCKED_COOLDOWN
+blocked eve x bench_req_26: BLOCKED_COOLDOWN
+blocked eve x bench_req_27: BLOCKED_COOLDOWN
+blocked eve x bench_req_28: BLOCKED_COOLDOWN
+blocked eve x bench_req_29: BLOCKED_COOLDOWN
+blocked eve x bench_req_30: BLOCKED_COOLDOWN
+allow dan x bench_req_01: ALLOW
+allow carol x bench_req_15: ALLOW
+auto bob x bench_req_31: AUTO_APPROVED
+auto jack x bench_req_40: AUTO_APPROVED

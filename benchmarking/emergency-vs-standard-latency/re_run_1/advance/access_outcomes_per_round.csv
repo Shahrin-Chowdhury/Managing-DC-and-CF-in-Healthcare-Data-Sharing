@@ -1,0 +1,10 @@
+round,label,path,workers,sent,committed,failed,approved,denied,unknown
+1,warmup,standard,2,60,60,0,60,0,0
+2,standard-10tps,standard,2,300,300,0,300,0,0
+3,emergency-10tps,emergency,2,300,300,0,300,0,0
+4,emergency-20tps,emergency,2,600,600,0,600,0,0
+5,standard-20tps,standard,2,600,600,0,600,0,0
+6,standard-30tps,standard,2,900,900,0,900,0,0
+7,emergency-30tps,emergency,2,900,900,0,900,0,0
+8,emergency-40tps,emergency,2,1200,1200,0,1200,0,0
+9,standard-40tps,standard,2,1200,1200,0,1200,0,0

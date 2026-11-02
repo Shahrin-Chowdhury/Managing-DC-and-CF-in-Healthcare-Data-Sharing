@@ -1,0 +1,5 @@
+re_run_1 setup: new standard-path consent, 2026-11-01 00:26:31 GMT
+reason: consent_bench_epsl_standard (setup step 1, 21 Oct) expired 28 Oct; UpdateConsent cannot extend expiry, RenewConsent needs a new ID
+call: patient_alice consent.CreateConsent consent_bench_epsl_standard_r1, same arguments as setup_epsl.sh step 1, expiry 1794097591
+[34m2026-11-01 00:26:33.160 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [2e87d3fe51e97f74b163be9f3354c6892aae67f8727d35a886cad57abf830e06] committed with status (VALID) at localhost:17051
+[34m2026-11-01 00:26:33.160 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 

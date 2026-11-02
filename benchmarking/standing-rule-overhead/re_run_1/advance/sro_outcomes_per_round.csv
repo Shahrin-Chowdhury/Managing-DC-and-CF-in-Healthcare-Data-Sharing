@@ -1,0 +1,14 @@
+round,label,arm,workers,sent,committed,failed,allow,auto_approved,blocked_cooldown,blacklisted,mandatory_bypass,created,unknown,mvcc,phantom,endorsement,timeout,other
+1,warmup,reference,2,30,30,0,0,0,0,0,0,30,0,0,0,0,0,0
+2,reference-2tps,reference,2,60,60,0,0,0,0,0,0,60,0,0,0,0,0,0
+3,allow-2tps,allow,2,60,60,0,60,0,0,0,0,0,0,0,0,0,0,0
+4,blocked-2tps,blocked,2,60,60,0,0,0,60,0,0,0,0,0,0,0,0,0
+5,reference-5tps,reference,2,150,150,0,0,0,0,0,0,150,0,0,0,0,0,0
+6,allow-5tps,allow,2,150,150,0,150,0,0,0,0,0,0,0,0,0,0,0
+7,blocked-5tps,blocked,2,150,150,0,0,0,150,0,0,0,0,0,0,0,0,0
+8,reference-10tps,reference,2,300,300,0,0,0,0,0,0,300,0,0,0,0,0,0
+9,allow-10tps,allow,2,300,300,0,300,0,0,0,0,0,0,0,0,0,0,0
+10,auto-0.5tps,auto,2,14,14,0,0,14,0,0,0,0,0,0,0,0,0,0
+11,auto-1tps,auto,2,30,18,12,0,18,0,0,0,0,0,12,0,0,0,0
+12,auto-2tps,auto,2,60,26,34,0,26,0,0,0,0,0,34,0,0,0,0
+13,auto-3tps,auto,2,90,26,64,0,26,0,0,0,0,0,64,0,0,0,0
