@@ -28,7 +28,7 @@ You need Docker with Docker Compose, the Fabric 2.3.2 binaries (`peer`, `configt
 The scripts still carry paths from our machine, so a few edits are needed first:
 
 - Rename `benchmarking/` to `Last_benchmarking/`. That is the name `run_stage.sh` and `run_tiers.sh` expect for the workspace, and the relative paths in the network configs and workloads already match it.
-- `run_stage.sh` and the setup scripts set `ROOT` (or `R`) to our Fabric folder. Change it to the folder that holds `orderer/`, `org1/` and `org2/`. Four of the tools carry the same path near the top: `race_ground_truth.py`, `rsw_ground_truth.py`, `check_access_attribution.py` and `check_consent_attribution.py`. So do `seed_benchmarks.sh` and `_lib.sh` in `end-to-end/scenarios/`, as `FABRIC_ROOT`.
+- `run_stage.sh`, `run_tiers.sh` and the setup scripts set `ROOT` (or `R`) to our Fabric folder. Change it to the folder that holds `orderer/`, `org1/` and `org2/`. Four of the tools carry the same path near the top: `race_ground_truth.py`, `rsw_ground_truth.py`, `check_access_attribution.py` and `check_consent_attribution.py`. So do `seed_benchmarks.sh` and `_lib.sh` in `end-to-end/scenarios/`, as `FABRIC_ROOT`.
 - The stage configs expect the experiments under `Tier_2/`. Make a `Tier_2` folder in the workspace and move the seven experiment folders into it. Leave `ssi-cost-under-load/` where it is, at the top of the workspace, because the staleness workload looks for it there.
 - The deploy scripts read the chaincode from `../../benchmarking_chaincodes/chaincodes/<name>`. Point `CC_SRC_PATH` at `chaincodes/<name>` in this repository.
 - `enroll-identities.sh` and `enroll-onboarded-patient.sh` still point at the CAs of our older setup, on ports 7054 and 8054. The CAs in this repository listen on 17054 (Org1) and 18054 (Org2), so change the CA URLs to those ports and the `tls_cert` path to `org<N>/fabric-ca/org<N>/tls-cert.pem`.
@@ -97,7 +97,7 @@ Some experiments need data on the ledger first, such as registered participants,
     ./Tier_2/concurrent-unconscious-access/setup/setup_cmuac.sh
     ./Tier_2/concurrent-critical-access/setup/setup_cmcac.sh
 
-The outcome coverage test is run with `Tier_2/outcome-tier-coverage/functional/run_tiers.sh`. The two revocation experiments have no setup script; see the last section.
+The outcome coverage test is run with `Tier_2/outcome-tier-coverage/functional/run_tiers.sh`. It has no setup script of its own. It sends requests as `bench_req_01` to `bench_req_06`, which `setup_sro.sh` registers, and case 9 needs `patient_crita_twoscenario` in the critical state, which `setup_cmcac.sh` creates, so run those two setup scripts first. The script will not start if `functional/cases.csv` already exists, so to repeat the test, change `OUT` near the top of the script to a new folder. The two revocation experiments have no setup script; see the last section.
 
 Each stage is then run on its own:
 
@@ -106,7 +106,7 @@ Each stage is then run on its own:
 
 We ran every stage once, without retries. The script writes the Caliper report, the log, a short provenance file and the docker stats into the stage folder, followed by the per-round CSV files. It will not run in a folder that already has a `report.html`, which is how we kept our original results from being overwritten. To repeat a stage, copy its `config.yaml` into a new folder next to the original, named `initial_2` or `advance_2`, and run `./run_stage.sh Tier_2/<experiment>/initial_2`. The script finds the experiment from that folder name, so the folder name must end in `initial`, `advance`, `initial_N` or `advance_N`.
 
-For the trust validation we read every decision back from the ledger after the runs. The scripts for this are in `tools/`: `race_ground_truth.py` for the revocation race, `rsw_ground_truth.py` for the staleness test, `tier_ground_truth.py` for the outcome test and `check_access_attribution.py` for the two concurrent access experiments. Our outputs are in the stage folders: `race_trials.csv` and `race_summary.csv` for the revocation race, `rsw_trials.csv` for the staleness test, `ledger_check.txt` and `ledger_check.csv` for the outcome test, and `attribution_check.txt` for the two concurrent access experiments.
+For the trust validation we read every decision back from the ledger after the runs. The scripts for this are in `tools/`: `race_ground_truth.py` for the revocation race, `rsw_ground_truth.py` for the staleness test, `tier_ground_truth.py` for the outcome test and `check_access_attribution.py` for the two concurrent access experiments. Our outputs are in the stage folders: `race_trials.csv` and `race_summary.csv` for the revocation race, `rsw_trials.csv` for the staleness test, `ledger_check.txt` and `ledger_check.csv` for the outcome test, and `attribution_check.txt` for the two concurrent access experiments. The `cases.csv` of the outcome test has two recording faults of `run_tiers.sh`: its transaction IDs lost every letter `d`, and the descriptions of cases 6a and 6b contain an unquoted comma. The outcomes in it are correct, and `tier_ground_truth.py` reads the full transaction IDs from `run.log` instead.
 
 ## The two revocation experiments
 
