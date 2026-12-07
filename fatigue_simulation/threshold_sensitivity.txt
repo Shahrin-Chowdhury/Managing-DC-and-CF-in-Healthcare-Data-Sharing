@@ -1,0 +1,4 @@
+A0 need/run 2653.1 never 0 share 0.000% C per prompt 1.92 thC=45:99% thC=60:90% thC=75:67%
+A1 need/run 2653.1 never 2.6 share 0.098% C per prompt 1.72 thC=45:74% thC=60:34% thC=75:11%
+A2 need/run 2653.1 never 3.8 share 0.143% C per prompt 1.73 thC=45:72% thC=60:33% thC=75:11%
+A3 need/run 2653.1 never 3.8 share 0.143% C per prompt 1.72 thC=45:72% thC=60:32% thC=75:10%
