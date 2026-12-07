@@ -1,0 +1,5 @@
+round,label,offered_tps,sent,committed_first_attempt,committed_after_retries,mvcc_after_max_attempts,other_failure,attempts_mean,attempts_max,latency_first_send_to_commit_mean_s,latency_first_send_to_commit_max_s,returned
+1,auto-0.5tps,0.5,14,14,14,0,0,1.00,1,2.35,2.40,AUTO_APPROVED:14
+2,auto-1tps,1,30,2,28,2,0,2.17,5,3.65,5.11,AUTO_APPROVED:28
+3,auto-2tps,2,60,2,46,14,0,3.42,5,3.78,9.78,AUTO_APPROVED:46
+4,auto-3tps,3,90,2,68,22,0,3.58,5,2.89,8.10,AUTO_APPROVED:68

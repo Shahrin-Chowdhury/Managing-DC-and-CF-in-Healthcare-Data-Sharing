@@ -1,0 +1,8 @@
+B2 access refusal coverage, single attempt, Additional_benchmark/access-refusal-coverage/run_refusals.sh
+launched: 2026-11-23 22:12:25 GMT
+channel height before run: "height":201550
+script md5: ed71d94a2ab9e33024aafce48942deff
+ids: suffix 1795471945, decisions req_arc_pending_1795471945 req_arc_beta_1795471945, case 7 identity: dr_murphy
+ended:    2026-11-23 22:12:54 GMT
+channel height after run: "height":201562
+outcome:  COMPLETE: 12 of 12 cases returned the expected kind (ledger check below)

@@ -1,0 +1,13 @@
+case,description,caller,requestID,expected_kind,expected_text,status,got,result,txid,payload
+C0,control: own active consent,dr_smith,arc-C0-1795471945,GRANTED,consent approved,VALID,GRANTED,PASS,367a28edc75ac0e0e7793c7fdec4cc48370434db70503652169c292e49b7645c,true
+1,requester named is not the caller,dr_smith,arc-1-1795471945,ERROR,identity mismatch,ERROR,ERROR,PASS,,"Error: endorsement failure during invoke. response: status:500 message:""identity mismatch: admin-as-requester is rejected"" "
+2,requestID of C0 reused,dr_smith,arc-C0-1795471945,ERROR,already has an access decision,ERROR,ERROR,PASS,,"Error: endorsement failure during invoke. response: status:500 message:""requestID arc-C0-1795471945 already has an access decision"" "
+3a,consent of patient_alice used for patient_dan,dr_smith,arc-3a-1795471945,DENIED,consent patient_binding_mismatch,VALID,DENIED,PASS,d6da0bb441e67ae1f32dee4b53d854b97c72ce322996e07b28c06f91f3434e7c,false
+3b,consent of another requester (dr_smith),dr_jones,arc-3b-1795471945,DENIED,consent mismatch,VALID,DENIED,PASS,cd259dd0c0913e3570344f2acac55b9e1967636fcbc792560b63b920233a822c,false
+3c,data category not in the consent,dr_smith,arc-3c-1795471945,DENIED,consent category_mismatch,VALID,DENIED,PASS,5e928bd8517b49796509a1aa3b4fd1c7c412964170996c03ccef16b607e1d580,false
+3d,consent expired on 8 Nov 2026,researcher_uni1,arc-3d-1795471945,DENIED,consent expired,VALID,DENIED,PASS,278bc35e1abee82b42dec72245c4f287d118cc88a56efecda12efb282f83ba22,false
+4,unconscious: revoked endorsement of another patient,dr_reyes,arc-4-1795471945,DENIED,reference invalid,VALID,DENIED,PASS,5374e55f9485e720af2505b58a6f696a4ab1a5a05cea6211db5a79f23832311b,false
+5a,unconscious: emergency decision still pending,dr_reyes,arc-5a-1795471945,DENIED,emergency-governance rejected,VALID,DENIED,PASS,366841a7dd59b76adaeac431ece0f65a9b4f529e547f77787ea5c216b4c17f03,false
+5b,unconscious: decision approved for another patient,dr_reyes,arc-5b-1795471945,DENIED,emergency-governance rejected,VALID,DENIED,PASS,6f6984fab3d12283da8b925172af2c7466fcc637303c3e2aa045faafcc48811a,false
+6,critical: caller without emergency authority,dr_smith,arc-6-1795471945,DENIED,critical access denied: not an authorised clinician and no endorsement,VALID,DENIED,PASS,6f6d600308f1b6b9c7600ddc1a001004ac83a989971817eb0278da4da552e53b,false
+7,caller not registered (dr_murphy),dr_murphy,arc-7-1795471945,ERROR,unregistered requester requires reference,ERROR,ERROR,PASS,,"Error: endorsement failure during invoke. response: status:500 message:""unregistered requester requires reference"" "

@@ -1,5 +1,5 @@
-"""Algorithm 2 (consent fatigue quantification), as in conference_ICC_ver_4.tex,
-Section III-C and Table II.
+"""Algorithm 2 (consent fatigue quantification), as in Section III-B and
+Table II of the paper.
 
 Input: the request history rows of one window W (as written by alg1.submit),
 each prompt's response delay, and patient capacity. Output per patient:

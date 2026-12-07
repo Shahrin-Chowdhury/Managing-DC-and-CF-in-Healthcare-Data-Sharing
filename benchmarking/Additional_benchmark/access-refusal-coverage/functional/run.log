@@ -1,0 +1,74 @@
+B2 access refusal coverage, single attempt, Additional_benchmark/access-refusal-coverage/run_refusals.sh
+launched: 2026-11-23 22:12:25 GMT
+channel height before run: "height":201550
+script md5: ed71d94a2ab9e33024aafce48942deff
+ids: suffix 1795471945, decisions req_arc_pending_1795471945 req_arc_beta_1795471945, case 7 identity: dr_murphy
+== setup S1 dr_jones CreateEmergencyDecision req_arc_pending_1795471945 patient_unc_alpha (left PENDING)
+[34m2026-11-23 22:12:28.111 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [6baba19cc698d7359c92d89fee4e33da1ae1684f16030bb64da8f128f89c9285] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:28.120 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [6baba19cc698d7359c92d89fee4e33da1ae1684f16030bb64da8f128f89c9285] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:28.120 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+setup S1 dr_jones CreateEmergencyDecision req_arc_pending_1795471945 patient_unc_alpha (left PENDING): VALID
+== setup S2a dr_patel CreateEmergencyDecision req_arc_beta_1795471945 patient_unc_beta
+[34m2026-11-23 22:12:30.400 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [40ffeb5eb5540ac928fb478c2984f6e757b4f817565f972f03a2d8e6b07176e2] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:30.401 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [40ffeb5eb5540ac928fb478c2984f6e757b4f817565f972f03a2d8e6b07176e2] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:30.402 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+setup S2a dr_patel CreateEmergencyDecision req_arc_beta_1795471945 patient_unc_beta: VALID
+== setup S2b dr_patel DecideEmergency req_arc_beta_1795471945 patient_unc_beta APPROVED
+[34m2026-11-23 22:12:32.629 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [c2f61630f1b33a4e8e9ab028a5285521306475c859a64286e56867482fc1d564] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:32.629 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [c2f61630f1b33a4e8e9ab028a5285521306475c859a64286e56867482fc1d564] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:32.630 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 
+setup S2b dr_patel DecideEmergency req_arc_beta_1795471945 patient_unc_beta APPROVED: VALID
+== case C0 control: own active consent
+[34m2026-11-23 22:12:34.975 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [367a28edc75ac0e0e7793c7fdec4cc48370434db70503652169c292e49b7645c] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:34.984 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [367a28edc75ac0e0e7793c7fdec4cc48370434db70503652169c292e49b7645c] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:34.984 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"true" 
+case C0  control: own active consent                                expected GRANTED got GRANTED PASS
+== case 1 requester named is not the caller
+Error: endorsement failure during invoke. response: status:500 message:"identity mismatch: admin-as-requester is rejected" 
+case 1   requester named is not the caller                          expected ERROR   got ERROR   PASS
+== case 2 requestID of C0 reused
+Error: endorsement failure during invoke. response: status:500 message:"requestID arc-C0-1795471945 already has an access decision" 
+case 2   requestID of C0 reused                                     expected ERROR   got ERROR   PASS
+== case 3a consent of patient_alice used for patient_dan
+[34m2026-11-23 22:12:37.685 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [d6da0bb441e67ae1f32dee4b53d854b97c72ce322996e07b28c06f91f3434e7c] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:37.690 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [d6da0bb441e67ae1f32dee4b53d854b97c72ce322996e07b28c06f91f3434e7c] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:37.690 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 3a  consent of patient_alice used for patient_dan              expected DENIED  got DENIED  PASS
+== case 3b consent of another requester (dr_smith)
+[34m2026-11-23 22:12:39.991 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [cd259dd0c0913e3570344f2acac55b9e1967636fcbc792560b63b920233a822c] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:39.992 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [cd259dd0c0913e3570344f2acac55b9e1967636fcbc792560b63b920233a822c] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:39.992 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 3b  consent of another requester (dr_smith)                    expected DENIED  got DENIED  PASS
+== case 3c data category not in the consent
+[34m2026-11-23 22:12:42.271 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [5e928bd8517b49796509a1aa3b4fd1c7c412964170996c03ccef16b607e1d580] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:42.272 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [5e928bd8517b49796509a1aa3b4fd1c7c412964170996c03ccef16b607e1d580] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:42.272 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 3c  data category not in the consent                           expected DENIED  got DENIED  PASS
+== case 3d consent expired on 8 Nov 2026
+[34m2026-11-23 22:12:44.538 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [278bc35e1abee82b42dec72245c4f287d118cc88a56efecda12efb282f83ba22] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:44.540 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [278bc35e1abee82b42dec72245c4f287d118cc88a56efecda12efb282f83ba22] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:44.541 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 3d  consent expired on 8 Nov 2026                              expected DENIED  got DENIED  PASS
+== case 4 unconscious: revoked endorsement of another patient
+[34m2026-11-23 22:12:46.861 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [5374e55f9485e720af2505b58a6f696a4ab1a5a05cea6211db5a79f23832311b] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:46.864 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [5374e55f9485e720af2505b58a6f696a4ab1a5a05cea6211db5a79f23832311b] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:46.864 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 4   unconscious: revoked endorsement of another patient        expected DENIED  got DENIED  PASS
+== case 5a unconscious: emergency decision still pending
+[34m2026-11-23 22:12:49.146 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [366841a7dd59b76adaeac431ece0f65a9b4f529e547f77787ea5c216b4c17f03] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:49.153 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [366841a7dd59b76adaeac431ece0f65a9b4f529e547f77787ea5c216b4c17f03] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:49.153 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 5a  unconscious: emergency decision still pending              expected DENIED  got DENIED  PASS
+== case 5b unconscious: decision approved for another patient
+[34m2026-11-23 22:12:51.444 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [6f6984fab3d12283da8b925172af2c7466fcc637303c3e2aa045faafcc48811a] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:51.456 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [6f6984fab3d12283da8b925172af2c7466fcc637303c3e2aa045faafcc48811a] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:51.456 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 5b  unconscious: decision approved for another patient         expected DENIED  got DENIED  PASS
+== case 6 critical: caller without emergency authority
+[34m2026-11-23 22:12:53.779 GMT [chaincodeCmd] ClientWait -> INFO 001[0m txid [6f6d600308f1b6b9c7600ddc1a001004ac83a989971817eb0278da4da552e53b] committed with status (VALID) at localhost:17051
+[34m2026-11-23 22:12:53.786 GMT [chaincodeCmd] ClientWait -> INFO 002[0m txid [6f6d600308f1b6b9c7600ddc1a001004ac83a989971817eb0278da4da552e53b] committed with status (VALID) at localhost:19051
+[34m2026-11-23 22:12:53.786 GMT [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 003[0m Chaincode invoke successful. result: status:200 payload:"false" 
+case 6   critical: caller without emergency authority               expected DENIED  got DENIED  PASS
+== case 7 caller not registered (dr_murphy)
+Error: endorsement failure during invoke. response: status:500 message:"unregistered requester requires reference" 
+case 7   caller not registered (dr_murphy)                          expected ERROR   got ERROR   PASS

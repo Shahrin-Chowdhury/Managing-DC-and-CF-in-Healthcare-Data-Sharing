@@ -1,0 +1,13 @@
+B1 ledger check, read only, run_1
+attempts in requests.csv: 625
+consentIDs: 194, with a history row: 159, with more than one: 0
+timed out at the client but committed: 0
+
+round           client_committed  ledger_committed
+auto-0.5tps                   14                14
+auto-1tps                     29                29
+auto-2tps                     48                48
+auto-3tps                     68                68
+
+no problems
+RESULT: PASS (0 problem(s))

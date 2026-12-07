@@ -11,15 +11,20 @@ The chaincodes are in `chaincodes/`. Each one has its `vendor/` folder, so it bu
 - `standing-rule-overhead` for Section V-A
 - `outcome-tier-coverage` for Section V-B
 - `emergency-vs-standard-latency` for Section V-C
+- `concurrent-unconscious-access` and `concurrent-critical-access` for the two-patient access in Section V-C
 - `revocation-access-race` for Section V-D
-- `concurrent-unconscious-access`, `concurrent-critical-access` and `revocation-staleness-window` for the policy-conformance checks in Section V-F
+- `revocation-staleness-window` for the identity revocation in Section V-F
+- `Additional_benchmark/auto-approval-retry` for the auto-approval runs with retries in Section V-A
+- `Additional_benchmark/access-refusal-coverage` for the refused access requests in Section V-F
+
+The policy-conformance checks of Section VI use the results of these experiments. The two `Additional_benchmark` experiments have their own README, `benchmarking/Additional_benchmark/README.md`, with their setup and run order.
 
 Most experiments have an `initial` and an `advance` stage. `outcome-tier-coverage` is a functional test with a single `functional` folder. `standing-rule-overhead` and `emergency-vs-standard-latency` also have `re_run_1` and `re_run_2`, the second and third runs reported in the paper. Each holds its own network config, and those of `emergency-vs-standard-latency` also hold their workloads. They run with `./run_stage.sh Tier_2/<experiment>/re_run_1/advance`.
 
 Two folders sit outside the Caliper workspace:
 
 - `fatigue_simulation/` is the off-ledger simulation of Algorithms 1 and 2 for Section V-E. It needs only Python 3 and matplotlib.
-- `ledger_audit/` is the read-only request audit for Section V-F. Its README explains the local path to change before running it.
+- `ledger_audit/` is the read-only request audit for Section VI. Its README explains the local path to change before running it.
 
 ## Before you start
 
@@ -29,7 +34,7 @@ The scripts still carry paths from our machine, so a few edits are needed first:
 
 - Rename `benchmarking/` to `Last_benchmarking/`. That is the name `run_stage.sh` and `run_tiers.sh` expect for the workspace, and the relative paths in the network configs and workloads already match it.
 - `run_stage.sh`, `run_tiers.sh` and the setup scripts set `ROOT` (or `R`) to our Fabric folder. Change it to the folder that holds `orderer/`, `org1/` and `org2/`. Four of the tools carry the same path near the top: `race_ground_truth.py`, `rsw_ground_truth.py`, `check_access_attribution.py` and `check_consent_attribution.py`. So do `seed_benchmarks.sh` and `_lib.sh` in `end-to-end/scenarios/`, as `FABRIC_ROOT`.
-- The stage configs expect the experiments under `Tier_2/`. Make a `Tier_2` folder in the workspace and move the seven experiment folders into it. Leave `ssi-cost-under-load/` where it is, at the top of the workspace, because the staleness workload looks for it there.
+- The stage configs expect the experiments under `Tier_2/`. Make a `Tier_2` folder in the workspace and move the seven experiment folders into it. Leave `ssi-cost-under-load/` where it is, at the top of the workspace, because the staleness workload looks for it there. Leave `Additional_benchmark/` at the top of the workspace too, because its scripts run as `./Additional_benchmark/...` from `Last_benchmarking/`.
 - The deploy scripts read the chaincode from `../../benchmarking_chaincodes/chaincodes/<name>`. Point `CC_SRC_PATH` at `chaincodes/<name>` in this repository.
 - `enroll-identities.sh` and `enroll-onboarded-patient.sh` still point at the CAs of our older setup, on ports 7054 and 8054. The CAs in this repository listen on 17054 (Org1) and 18054 (Org2), so change the CA URLs to those ports and the `tls_cert` path to `org<N>/fabric-ca/org<N>/tls-cert.pem`.
 - We did not upload any private keys. After you enroll your own identities, update the `clientPrivateKey` and `clientSignedCert` paths in each `networks/network-config.yaml`.

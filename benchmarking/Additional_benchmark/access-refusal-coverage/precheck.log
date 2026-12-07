@@ -1,0 +1,50 @@
+B2 precheck (queries only, nothing committed), 2026-11-23 21:42:56 GMT
+-- health state
+  ok  GetHealthState patient_alice = NORMAL
+  ok  ValidatePatientForAccess patient_alice = true
+  ok  GetHealthState patient_dan = NORMAL
+  ok  ValidatePatientForAccess patient_dan = true
+  ok  GetHealthState patient_unc_alpha = EMERGENCY_UNCONSCIOUS
+  ok  ValidatePatientForAccess patient_unc_alpha = true
+  ok  GetHealthState patient_unc_beta = EMERGENCY_UNCONSCIOUS
+  ok  ValidatePatientForAccess patient_unc_beta = true
+  ok  GetHealthState patient_crita_twoscenario = CRITICAL
+  ok  ValidatePatientForAccess patient_crita_twoscenario = true
+-- callers
+  ok  IsParticipantActive dr_smith = true
+  ok  CanInitiateEmergency dr_smith = false
+  ok  IsParticipantActive dr_reyes = true
+  ok  CanInitiateEmergency dr_reyes = true
+  ok  IsParticipantActive researcher_uni1 = true
+  ok  CanInitiateEmergency researcher_uni1 = false
+  ok  IsParticipantActive dr_jones = true
+  ok  CanInitiateEmergency dr_jones = true
+  ok  IsParticipantActive dr_patel = true
+  ok  CanInitiateEmergency dr_patel = true
+-- consents
+  GetConsentStatus consent_bench_scenario2_checkup dr_smith: APPROVED
+  GetConsentStatus consent_bench_epsl_standard_r1 researcher_uni1: EXPIRED
+-- case 7 identity (needs a role attribute and no active registration)
+  simulate c7 as nurse_brown: false
+  simulate c7 as dr_murphy: Error: endorsement failure during query. response: status:500 message:"unregistered requester requires reference" 
+  case 7 identity: dr_murphy
+-- simulated cases (no setup needed); expected in brackets
+simulate C0 as dr_smith: true
+     [true]
+simulate 1 as dr_smith: Error: endorsement failure during query. response: status:500 message:"identity mismatch: admin-as-requester is rejected" 
+     [identity mismatch]
+simulate 3a as dr_smith: false
+     [false, consent patient_binding_mismatch]
+simulate 3b as dr_jones: false
+     [false, consent mismatch]
+simulate 3c as dr_smith: false
+     [false, consent category_mismatch]
+simulate 3d as researcher_uni1: false
+     [false, consent expired]
+simulate 4 as dr_reyes: false
+     [false, reference invalid]
+simulate 6 as dr_smith: false
+     [false, critical access denied: not an authorised clinician and no endorsement]
+   (a simulated denial returns false; the reason is checked on the ledger after the run)
+channel "height":201313
+PRECHECK: PASS

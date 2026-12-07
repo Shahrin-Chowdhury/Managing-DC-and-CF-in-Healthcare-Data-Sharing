@@ -1,0 +1,13 @@
+case,expected_kind,txid,block,validation,approved,reason,overrideUsed,invoker,invokerRole,notes,result
+C0,GRANTED,367a28edc75ac0e0e7793c7fdec4cc48370434db70503652169c292e49b7645c,201553,VALID,True,consent approved,False,dr_smith,authorized_clinician,,PASS
+1,ERROR,,,,,,,,,,PASS
+2,ERROR,,201553,,True,consent approved,,dr_smith,,,PASS
+3a,DENIED,d6da0bb441e67ae1f32dee4b53d854b97c72ce322996e07b28c06f91f3434e7c,201554,VALID,False,consent patient_binding_mismatch,False,dr_smith,authorized_clinician,,PASS
+3b,DENIED,cd259dd0c0913e3570344f2acac55b9e1967636fcbc792560b63b920233a822c,201555,VALID,False,consent mismatch,False,dr_jones,authorized_clinician,,PASS
+3c,DENIED,5e928bd8517b49796509a1aa3b4fd1c7c412964170996c03ccef16b607e1d580,201556,VALID,False,consent category_mismatch,False,dr_smith,authorized_clinician,,PASS
+3d,DENIED,278bc35e1abee82b42dec72245c4f287d118cc88a56efecda12efb282f83ba22,201557,VALID,False,consent expired,False,researcher_uni1,researcher,,PASS
+4,DENIED,5374e55f9485e720af2505b58a6f696a4ab1a5a05cea6211db5a79f23832311b,201558,VALID,False,reference invalid,False,dr_reyes,authorized_clinician,,PASS
+5a,DENIED,366841a7dd59b76adaeac431ece0f65a9b4f529e547f77787ea5c216b4c17f03,201559,VALID,False,emergency-governance rejected,False,dr_reyes,authorized_clinician,,PASS
+5b,DENIED,6f6984fab3d12283da8b925172af2c7466fcc637303c3e2aa045faafcc48811a,201560,VALID,False,emergency-governance rejected,False,dr_reyes,authorized_clinician,,PASS
+6,DENIED,6f6d600308f1b6b9c7600ddc1a001004ac83a989971817eb0278da4da552e53b,201561,VALID,False,critical access denied: not an authorised clinician and no endorsement,False,dr_smith,authorized_clinician,,PASS
+7,ERROR,,,,,,,,,,PASS

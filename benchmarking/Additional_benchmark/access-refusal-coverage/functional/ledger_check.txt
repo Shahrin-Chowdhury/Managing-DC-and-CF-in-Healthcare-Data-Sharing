@@ -1,0 +1,14 @@
+B2 access refusal coverage, ledger check, read only
+case C0  GRANTED  block 201553  VALID  approved=True  PASS  consent approved
+case 1   ERROR    block                approved=      PASS  
+case 2   ERROR    block 201553         approved=True  PASS  consent approved
+case 3a  DENIED   block 201554  VALID  approved=False PASS  consent patient_binding_mismatch
+case 3b  DENIED   block 201555  VALID  approved=False PASS  consent mismatch
+case 3c  DENIED   block 201556  VALID  approved=False PASS  consent category_mismatch
+case 3d  DENIED   block 201557  VALID  approved=False PASS  consent expired
+case 4   DENIED   block 201558  VALID  approved=False PASS  reference invalid
+case 5a  DENIED   block 201559  VALID  approved=False PASS  emergency-governance rejected
+case 5b  DENIED   block 201560  VALID  approved=False PASS  emergency-governance rejected
+case 6   DENIED   block 201561  VALID  approved=False PASS  critical access denied: not an authorised clinician and no endorsement
+case 7   ERROR    block                approved=      PASS  
+RESULT: PASS (0 case(s) with problems)

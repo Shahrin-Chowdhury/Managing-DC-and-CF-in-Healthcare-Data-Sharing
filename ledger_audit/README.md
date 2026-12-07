@@ -1,6 +1,6 @@
 # Ledger Audit
 
-Read-only audit of recorded consent requests. It produces the audit results reported in Section V-F of the paper. It uses peer queries and `qscc` block reads only, with no invoke and no chaincode change.
+Read-only audit of recorded consent requests. It produces the audit results reported in Section VI of the paper. It uses peer queries and `qscc` block reads only, with no invoke and no chaincode change.
 
 ## Checks
 
